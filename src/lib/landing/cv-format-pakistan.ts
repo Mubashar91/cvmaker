@@ -101,7 +101,7 @@ export const cvFormatPakistan: LandingPage = {
     },
     {
       id: "free-cv-format", heading: "A free CV format with more design",
-      paragraphs: ["For a more polished layout than Word allows, enter your details in the [free CV maker](/templates/) and choose from 40 designs, including templates with space for a photo. There's no sign-up and no watermark, and you can still download the plain Word version for employers who want to edit it. Applying abroad? The [Canadian CV format](/canadian-cv-format/) and [UAE CV format](/uae-cv-format/) guides explain what those employers expect instead."],
+      paragraphs: ["For a more polished layout than Word allows, enter your details in the [free CV maker](/templates/) and choose from 40 designs, including templates with space for a photo. There's no sign-up and no watermark, and you can still download the plain Word version for employers who want to edit it. Applying abroad? The [Canadian CV format](/tips/canadian-resume-format/) and [UAE CV format](/uae-cv-format/) guides explain what those employers expect instead."],
     },
   ],
   download: { label: "Download the CV format in Word (.docx)", note: "A4, editable in Microsoft Word, Word for the web, Google Docs, and WPS Office. Delete the personal information section if the employer doesn't ask for it." },
@@ -114,7 +114,7 @@ export const cvFormatPakistan: LandingPage = {
   ],
   related: [
     { href: "/teacher-cv-format/", label: "Teacher CV format for Pakistani schools" },
-    { href: "/canadian-cv-format/", label: "Canadian CV format for Pakistani applicants" },
+    { href: "/tips/canadian-resume-format/", label: "Canadian CV and resume format" },
     { href: "/uae-cv-format/", label: "UAE CV format" },
     { href: "/harvard-cv-template/", label: "Harvard-style CV template" },
   ],

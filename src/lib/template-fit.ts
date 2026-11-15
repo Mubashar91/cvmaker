@@ -6,8 +6,7 @@ import type { FAQ } from "@/components/faq-list";
  * applicant tracking systems handle it, and one extra question. Like template-content.ts, every
  * entry is written for its own layout; don't generate these from template attributes.
  */
-/** ats is omitted where the page already answers it at length (Clarity). */
-export interface TemplateFit { jobs: [string, string][]; ats?: string; faq: FAQ }
+export interface TemplateFit { jobs: [string, string][]; ats: string; faq: FAQ }
 
 export const templateFit: Record<Template, TemplateFit> = {
   classic: {
@@ -287,6 +286,7 @@ export const templateFit: Record<Template, TemplateFit> = {
       ["Warehouse or logistics operative", "A straightforward page suits employers who screen high volumes quickly."],
       ["Bank or insurance applicant", "Conservative industries read a simple CV as professional."],
     ],
+    ats: "Yes, and more so than any other template here. Clarity is one column from top to bottom with standard section names, and it has no tables, text boxes, icons, photo, or side panel, which are the things that most often confuse an applicant tracking system. What no template can do is guarantee a result: each employer configures their own system, and the wording of your CV still has to match the advert. The section below explains what Clarity does and how to test your own file.",
     faq: { question: "Will Clarity look too plain to a human reader?", answer: "Not if the content is strong. Consistent dates, short bullets with results, and a three-sentence profile make the plainness look deliberate; the design is meant to get out of the way." },
   },
   prism: {

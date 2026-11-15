@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 import { templates } from "../src/lib/model";
-import { tips } from "../src/lib/tips";
+// allTips, not tips: cards for scheduled posts are committed before their go-live date.
+import { allTips as tips } from "../src/lib/tips";
 import { templateCollections } from "../src/lib/template-collections";
 import { informationPages, siteOperator } from "../src/lib/site-info";
 import { allCVExamples as cvExamples } from "../src/lib/cv-examples";

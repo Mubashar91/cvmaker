@@ -11,7 +11,7 @@
  * PUBLISH_NOW=YYYY-MM-DD (or an ISO time) builds the site as it will look on that date.
  */
 export interface ScheduledPage {
-  kind: "landing" | "cv-example";
+  kind: "landing" | "cv-example" | "tip";
   slug: string;
   path: string;
   /** Page title without the " | Folio" suffix: 52 characters at most. */
@@ -24,6 +24,8 @@ export interface ScheduledPage {
 
 const landing = (slug: string, publishAt: string, title: string, description: string): ScheduledPage => ({ kind: "landing", slug, path: `/${slug}/`, title, description, publishAt });
 const example = (slug: string, publishAt: string, title: string, description: string): ScheduledPage => ({ kind: "cv-example", slug, path: `/cv-examples/${slug}/`, title, description, publishAt });
+
+const tip = (slug: string, publishAt: string, title: string, description: string): ScheduledPage => ({ kind: "tip", slug, path: `/tips/${slug}/`, title, description, publishAt });
 
 export const scheduledPages: readonly ScheduledPage[] = [
   landing("google-docs-cv-template", "2026-11-16", "Google Docs Resume Template — Free, Editable CV",
@@ -38,8 +40,6 @@ export const scheduledPages: readonly ScheduledPage[] = [
     "18 CV personal statement examples by job and career stage, a template you can follow, what to leave out, and a free builder for writing your own."),
   landing("cv-format-pakistan", "2026-11-23", "CV Format in Word (Pakistan) — Free Pakistani CV",
     "Pakistani CV format with a free Word download: a full example CV, what to include for private and government jobs, and how to list Matric and FSc."),
-  landing("canadian-cv-format", "2026-11-26", "Canadian CV Format for Pakistani & Indian Applicants",
-    "Canadian CV format for applicants from Pakistan and India: what to remove, how to explain degrees and overseas jobs, and a full example to edit free."),
   landing("uae-cv-format", "2026-11-26", "UAE CV Format — Dubai CV Example & Free Template",
     "UAE CV format with a full Dubai CV example: visa status, notice period, photo, languages, and length, plus a free template you can edit and download."),
   landing("teacher-cv-format", "2026-11-30", "Teacher CV Format — Example for Pakistani Schools",
@@ -52,6 +52,27 @@ export const scheduledPages: readonly ScheduledPage[] = [
     "An electrician CV example with NVQ Level 3, 18th Edition, and an ECS card, plus site experience and skills for UK jobs. Edit free and download a PDF."),
   example("apprentice", "2026-12-14", "Apprentice CV Example — Free Template & Writing Tips",
     "An apprentice CV example for school leavers: GCSEs, work experience, and practical skills that suit apprenticeship applications. Edit free, download a PDF."),
+  // Blog posts under /tips/. Their content is in src/lib/guides-scheduled.ts.
+  tip("how-to-write-a-cv", "2026-11-21", "How to Write a CV: Step-by-Step Guide + Example",
+    "How to write a CV for UK jobs, step by step: what to include, the order to put it in, a full worked example, and links to a guide for every section."),
+  tip("cv-references", "2026-11-25", "CV References: Work References + Referee Examples",
+    "CV references explained: who to ask for a work reference, whether to list referees, and CV referee examples you can copy for a CV or application form."),
+  tip("hobbies-and-interests-on-a-cv", "2026-11-28", "Hobbies and Interests on a CV: Examples That Work",
+    "Hobbies and interests CV examples for students, graduates, and experienced applicants, plus when to include the section and which interests to leave out."),
+  tip("how-to-write-a-resume", "2026-12-02", "How to Write a Resume for a Job: Steps + Example",
+    "How to write a resume for a job in the US: the sections employers expect, how to write each one, a full worked example, and what to check before applying."),
+  tip("resume-with-no-experience", "2026-12-05", "Resume With No Experience: What to Put + Example",
+    "What to put on a resume with no experience: the sections to use, a teenager resume example with no work experience, and how to describe what you've done."),
+  tip("it-skills-on-a-cv", "2026-12-09", "IT Skills on a CV: Examples and How to List Them",
+    "CV IT skills examples for office, technical, and student CVs: which computer skills to list, how to show your level, and where the section should go."),
+  tip("skills-based-cv", "2026-12-12", "Skills-Based CV: Example, Template and When to Use",
+    "A skills-based CV example with the full layout explained: when a skill-based CV beats a chronological one, how to write each skill section, and the risks."),
+  tip("cv-structure", "2026-12-16", "CV Structure: The Right Order for Every Section",
+    "CV structure for UK jobs: the standard order of sections, how the structure changes for students and career changers, and a worked example of each layout."),
+  tip("personal-statement-word-count", "2026-12-19", "Personal Statement Word Count: CV, UCAS and Jobs",
+    "Personal statement word count for a CV, UCAS, and job application forms, with a worked example cut from 140 words to 70 and tips for trimming your own."),
+  tip("cv-summary-examples", "2026-12-23", "CV Summary: 10 Personal Summary Examples for UK CVs",
+    "CV summary examples for 10 situations, from school leaver to senior manager: how to write a personal summary in three sentences, and what to leave out."),
   example("computer-science-co-op", "2027-01-28", "Computer Science Co-op Resume Example (Canada)",
     "A computer science co-op resume example for Canada: class projects with your own part in them, courses, skills, and the work term you want. Edit it free."),
 ];

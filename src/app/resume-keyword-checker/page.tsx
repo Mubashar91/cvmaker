@@ -20,6 +20,7 @@ export default function KeywordCheckerPage() {
       ] },
       { id: "keywords-and-ats", heading: "Keywords and applicant tracking systems", paragraphs: [
         "Many employers use an applicant tracking system (ATS) to manage applications, and recruiters often search it for specific skills, tools, or qualifications. Using the advert’s own wording for things you can genuinely do makes your CV easier to find and easier to read.",
+        "Keywords are one part of the picture. For a full ATS check that reads each requirement in the advert and looks for evidence of it in your CV, use the [free ATS resume checker](/ai-cv-job-match/).",
         "No outside tool can see how a particular employer’s system is set up, so this checker does not give an “ATS score”. For format advice that applies to most systems, read [how to make your CV ATS-friendly](/tips/ats-friendly-cv/), and compare the [ATS-friendly templates](/templates/category/ats-friendly/).",
       ] },
       { id: "check-ats-compatibility", heading: "How to check your resume’s ATS compatibility", paragraphs: [

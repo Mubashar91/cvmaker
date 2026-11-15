@@ -7,59 +7,84 @@ import { freeToolGuides } from "./guides-free-tools";
 import { writingExampleGuides } from "./guides-writing-examples";
 import { careerBlogGuides } from "./guides-career-blogs";
 import { countryBlogGuides } from "./guides-country-blogs";
+import { scheduledGuides } from "./guides-scheduled";
+import { isVisible } from "./scheduled-pages";
 import { plainText } from "./rich-text";
 export type { Guide, GuideSection } from "./guide-types";
 
 const coreGuides: Guide[] = [
   {
-    slug: "write-a-clear-profile", title: "Write a CV profile that sounds like you",
-    seoTitle: "How to Write a CV Profile or Resume Summary",
-    description: "Write a clear, honest CV profile with practical tips on structure, relevant strengths, and tailoring your summary to the role.",
+    slug: "write-a-clear-profile", title: "How to write a CV personal statement", published: "2026-11-07",
+    relatedSlugs: ["uk-cv-format", "teacher-cv-personal-statement", "describe-your-experience"],
+    seoTitle: "CV Personal Statement: How to Write One + Examples",
+    description: "How to write a CV personal statement: a three-sentence structure, five short examples for different situations, the right length, and mistakes to avoid.",
     category: "Profile & positioning",
-    image: { kind: "example", id: "marketing-executive", alt: "Marketing executive CV example with a short, specific profile under the name and contact details", caption: "A fictional marketing executive CV from our CV examples, in the Creative template." },
-    tool: { href: "/resume-summary-builder/", label: "Try the summary builder", text: "Enter a few details and get three editable profile drafts built from your own words." },
+    image: { kind: "example", id: "marketing-executive", alt: "Marketing executive CV example with a short personal statement under the name and contact details", caption: "A fictional marketing executive CV from our CV examples, in the Creative template." },
+    tool: { href: "/resume-summary-builder/", label: "Try the summary builder", text: "Enter a few details and get three editable personal statement drafts built from your own words." },
     faqs: [
-      { question: "Is a CV profile the same as a resume summary?", answer: "Yes. UK CVs usually call it a profile or personal statement; US and Canadian resumes call it a professional summary. A resume objective is a variation that focuses on the role you want, and suits students and career changers." },
-      { question: "How long should a CV profile be?", answer: "Two to four sentences, or about 40 to 90 words. If it runs longer, it is probably repeating your experience section." },
-      { question: "Should I write my profile in the first person?", answer: "Most CV profiles leave the pronoun out entirely and start with the role or an action, such as “Customer support lead with five years…”. Avoid the third person, which can sound distant on a document you wrote yourself." },
+      { question: "How long should a CV personal statement be?", answer: "Three to five lines, or about 50 to 100 words. If it runs longer, it is probably repeating your experience section." },
+      { question: "Is a personal statement the same as a CV profile?", answer: "Yes. On a UK CV the short paragraph under your name is called a personal statement, personal profile, or profile. It is a different thing from the 4,000-character UCAS personal statement for university, and from the supporting statement some application forms ask for." },
+      { question: "Should I write my personal statement in the first person?", answer: "Most leave the pronoun out and start with the role or an action, such as “Customer support lead with five years…”. Avoid the third person, which can sound distant on a document you wrote yourself." },
+      { question: "Do I need a personal statement on my CV?", answer: "It is expected on most UK CVs, and it helps most when your direction is not obvious from your job titles: a first job, a career change, or a return to work. If you cannot say anything specific in it, a missing statement is better than a generic one." },
+      { question: "What is the American version called?", answer: "A resume summary or professional summary. The idea is the same, with US spelling and usually a little more emphasis on results. The [resume summary builder](/resume-summary-builder/) has templates and examples written for US resumes." },
     ],
-    intro: "Your profile is a short introduction to the person behind the experience. A few specific, honest sentences help a reader understand what you do, what you bring, and why the opportunity makes sense for you.",
+    intro: "A CV personal statement is the short paragraph under your name that tells an employer who you are, what you bring, and what you are looking for. It is the first thing read and often the only thing read in full, so a few specific, honest sentences do more here than anywhere else on the page.",
     sections: [
-      { id: "what-to-include", heading: "Start with the essentials", paragraphs: [
-        "Aim for two to four sentences. Introduce your professional focus, mention relevant experience or education, and highlight strengths that matter for the role. You do not need to fit your entire career into this space.",
-        "Choose information that helps someone understand the rest of your CV. A useful opening gives context: the type of work you do, the problems you enjoy solving, or the area you are developing.",
-      ] },
+      { id: "what-to-include", heading: "What a CV personal statement should include", paragraphs: [
+        "Aim for three sentences. The first says what you are: your job, field, or stage, with a sense of how much experience sits behind it. The second gives your strongest evidence, such as a result, a responsibility, or a specialism. The third says what you are looking for, in terms that fit the job in front of you.",
+        "You do not need to fit your whole career into this space. Choose the information that helps someone make sense of the rest of the CV: the type of work you do, the setting you have done it in, and the one fact you would most want an interviewer to ask about.",
+      ], bullets: ["Who you are: role, field, or stage of study.", "What you bring: one or two strengths with evidence behind them.", "What you want: the kind of role, in the employer's own terms."] },
       { id: "be-specific", heading: "Replace broad claims with useful details", paragraphs: [
         "Phrases such as hardworking, passionate, and results-driven tell a reader very little on their own. Use that space for a concrete capability or a kind of work you can support with examples.",
-        "If you mention a strength in your profile, make sure the experience or projects below give it some substance. Do not add a skill because it appears in a job description if you cannot discuss or demonstrate it.",
-      ], example: "Frontend developer building responsive, accessible interfaces with React and TypeScript. Comfortable working with designers and engineers to turn a product idea into a reliable, maintainable web experience." },
-      { id: "tailor-your-profile", heading: "Adapt the emphasis to the opportunity", paragraphs: [
-        "Read the job description before you finalize the profile. Identify the responsibilities you have relevant evidence for, then bring those strengths forward. Tailoring means choosing your most useful details, rather than copying the advert.",
-        "For an early-career application, relevant coursework, projects, volunteering, or a professional interest can provide context. You do not need to imply years of employment you do not have.",
+        "If you mention a strength in your statement, make sure the experience or projects below give it some substance. Do not add a skill because it appears in a job description if you cannot discuss or demonstrate it.",
+      ], example: "Before: Hardworking and passionate developer with excellent communication skills, seeking a challenging role.\n\nAfter: Frontend developer building responsive, accessible interfaces with React and TypeScript. Comfortable working with designers and engineers to turn a product idea into a reliable, maintainable web experience." },
+      { id: "personal-statement-examples", heading: "Five personal statement examples for different situations", paragraphs: [
+        "Each of these fictional examples follows the same three-part structure, adjusted for what the applicant has to offer. Use them for the shape, not the wording: the details that make a statement work are the ones only you can supply.",
+        "For more, sorted by job and career stage, see the full set of [CV personal statement examples](/personal-statement-examples/).",
+      ], subsections: [
+        { heading: "Graduate", paragraphs: ["Geography graduate (2:1, University of Leeds) with a dissertation on urban flood risk using QGIS and open rainfall data. Spent a summer placement at a local council mapping drainage complaints for the highways team. Looking for a graduate GIS analyst role in environmental consultancy."] },
+        { heading: "Career changer", paragraphs: ["Customer support lead moving into UX research. Five years of interviewing customers, documenting recurring problems, and sharing findings with product teams. Recently completed a usability testing course and a small research project for a local charity."] },
+        { heading: "Experienced professional", paragraphs: ["Management accountant with eight years in manufacturing, the last three leading month-end reporting for a £40m business unit. Cut the close from nine working days to five by rebuilding the accruals process. Seeking a finance manager role in a mid-sized manufacturer."] },
+        { heading: "Part-time job", paragraphs: ["Second-year nursing student available for evening and weekend shifts. Eighteen months of part-time experience on a busy supermarket checkout, trusted to cash up and train new starters. Looking for a part-time healthcare assistant or customer-facing role near Bristol."] },
+        { heading: "No experience", paragraphs: ["Year 13 student studying Business, Maths, and IT, predicted grades ABB. Organised the school's charity week stall rota for 20 volunteers and kept the takings sheet. Looking for a business administration apprenticeship starting in September."] },
       ] },
-      { id: "profile-by-stage", heading: "Match the profile to where you are now", paragraphs: [
+      { id: "tailor-your-profile", heading: "Tailor your personal statement to each job", paragraphs: [
+        "Read the job description before you finalise the statement. Identify the responsibilities you have relevant evidence for, then bring those strengths forward. Tailoring means choosing your most useful details, rather than copying the advert.",
+        "A practical test: swap the employer's name for a competitor's. If the statement would still fit perfectly, it is too general. One phrase that reflects this employer's sector, customers, or tools is usually enough to make it read as written for them.",
+      ] },
+      { id: "profile-by-stage", heading: "Match the statement to where you are now", paragraphs: [
         "An experienced applicant can open with their field and the kind of work they are known for, then name one or two areas of depth. Mentioning years of experience is reasonable when the number is accurate and relevant to the role.",
         "If you are changing careers, connect the two sides. Name the transferable strengths you can evidence, such as planning schedules, explaining technical information, or working with customers, and mention any training or projects in the new field.",
         "Graduates and school leavers can lead with their course or the area they want to work in, followed by a relevant project, placement, or part-time role. A clear direction is more useful than a list of personal qualities.",
-      ], example: "Customer support lead moving into UX research. Five years of interviewing customers, documenting recurring problems, and sharing findings with product teams. Recently completed a usability testing course and a small research project for a local charity." },
-      { id: "profile-mistakes", heading: "Avoid the most common profile problems", paragraphs: [
-        "Writing about yourself in the third person can sound distant on a document you wrote yourself. Most CV profiles leave out the pronoun entirely and start with the role or an action, which also keeps the sentences short.",
-        "A profile that only describes the job you want gives the reader little to work with. An objective such as \"seeking a challenging role in a dynamic company\" can usually be replaced with a sentence about the work you do best and the evidence for it.",
-        "Length is the other common problem. If the profile runs past four or five lines, it is probably repeating the experience section. Keep the overview here and let the detail sit below.",
+      ] },
+      { id: "profile-mistakes", heading: "Avoid the most common problems", paragraphs: [
+        "Writing about yourself in the third person can sound distant on a document you wrote yourself. Most statements leave out the pronoun entirely and start with the role or an action, which also keeps the sentences short.",
+        "A statement that only describes the job you want gives the reader little to work with. A line such as \"seeking a challenging role in a dynamic company\" can usually be replaced with a sentence about the work you do best and the evidence for it.",
+        "Length is the other common problem. If it runs past five lines, it is probably repeating the experience section. Keep the overview here and let the detail sit below.",
+      ] },
+      { id: "resume-summary", heading: "Writing a US resume summary instead?", paragraphs: [
+        "American and Canadian resumes use a professional summary in the same position. The structure in this guide still applies, but the conventions differ slightly: US spelling, a stronger lead on measurable results, and no statement of what you are looking for unless you are a student or changing field.",
+        "The [resume summary builder](/resume-summary-builder/) has 12 summary templates written for US resumes and turns your own details into three editable drafts.",
       ] },
       { id: "final-profile-check", heading: "Read it aloud before you keep it", paragraphs: [
         "Use language you would be comfortable saying in an interview. Remove repeated adjectives and sentences that could describe almost anyone. Keep the introduction clear enough to understand in one reading.",
       ], bullets: ["Does it explain your professional focus?", "Can you support every statement with a real example?", "Does it fit the role you are applying for?", "Have you removed information repeated word for word below?"] },
     ],
-    takeaway: "A good profile sets up the evidence in the rest of your CV. Be specific, keep it brief, and use your own voice.",
+    takeaway: "A good personal statement sets up the evidence in the rest of your CV. Be specific, keep it brief, and use your own voice.",
   },
   {
-    slug: "describe-your-experience", title: "How to describe work experience on your CV",
+    slug: "describe-your-experience", title: "How to describe work experience on your CV", published: "2026-11-07",
     seoTitle: "How to Write Work Experience on a CV (With Examples)",
     description: "Present work experience clearly with relevant responsibilities, honest achievements, action-led bullet points, and consistent job details.",
     category: "Experience & achievements",
     image: { kind: "example", id: "project-manager", alt: "Project manager CV example where each role lists achievements as short, action-led bullet points with dates aligned to the right", caption: "A fictional project manager CV from our CV examples, in the Edge template." },
     tool: { href: "/resume-bullet-point-generator/", label: "Build an experience bullet point", text: "Combine an action, task, and optional result from your own experience, then edit and copy the line." },
+    faqs: [
+      { question: "How many bullet points should each job have?", answer: "Three to six for a recent, relevant role, and one or two for older ones. Give the space to the jobs that matter most for this application." },
+      { question: "Should I write responsibilities or achievements?", answer: "Both, joined together. Say what you did, then add the scale or the result: “Processed around 80 refunds a week with an error rate under 1%” covers the duty and shows how well you did it." },
+      { question: "What if I don't have numbers for my achievements?", answer: "Describe the outcome in words: a release that shipped, a process people still use, a complaint resolved. Only use figures you know are accurate." },
+      { question: "How far back should work experience go?", answer: "Ten to fifteen years in detail is usually enough. Earlier roles can be a single line each, or grouped under “Earlier career”, unless they are directly relevant." },
+    ],
     intro: "The experience section should help a reader understand the work you did and the contribution you made. A clear description is more useful than an impressive-sounding list of responsibilities.",
     sections: [
       { id: "organize-the-basics", heading: "Make each role easy to identify", paragraphs: [
@@ -89,7 +114,7 @@ const coreGuides: Guide[] = [
     takeaway: "Describe what you did, why it mattered, and what you contributed. Accuracy and context make experience convincing.",
   },
   {
-    slug: "your-first-cv", title: "Build your first CV, even without work experience",
+    slug: "your-first-cv", title: "Build your first CV, even without work experience", published: "2026-11-07",
     seoTitle: "How to Write a CV With No Experience",
     description: "Create your first CV using education, projects, skills, volunteering, and part-time work. Practical guidance for students and graduates.",
     category: "Students & first applications",
@@ -129,12 +154,18 @@ const coreGuides: Guide[] = [
     takeaway: "You do not need to make your experience sound bigger. Show the real things you have learned, done, and contributed.",
   },
   {
-    slug: "choose-your-template", title: "How to choose a CV template that fits the role",
+    slug: "choose-your-template", title: "How to choose a CV template that fits the role", published: "2026-11-07",
     seoTitle: "How to Choose a Professional CV Template",
     description: "Compare traditional, modern, minimal, creative, and student CV layouts. Choose a template that makes your experience clear and easy to follow.",
     category: "Templates & presentation",
     image: { kind: "template", id: "summit", alt: "Summit CV template with a full-width colour header above a tinted side column for contact details, education, and skills", caption: "Summit template, fictional sample content. One of 40 free layouts in the editor." },
     tool: { href: "/templates/", label: "Compare all templates", text: "Preview every free template at full size and switch between them without retyping." },
+    faqs: [
+      { question: "Does the CV template really matter?", answer: "It matters less than the content, but it decides what a reader sees first and how easily they find dates, employers, and skills. A template that hides your strongest section costs you attention." },
+      { question: "Should I use a one-column or two-column CV?", answer: "One column is the safer choice for online application systems and for long work histories. Two columns suit CVs with many short items, such as skills, tools, and languages, that would otherwise leave white space." },
+      { question: "Can I change template after writing my CV?", answer: "Yes. In Folio your details are stored separately from the design, so switching keeps every entry. Compare two or three as PDFs before you decide." },
+      { question: "Is a colourful CV unprofessional?", answer: "Not by itself. One restrained accent colour is fine in most fields. Check that the page still reads well printed in black and white, because many are." },
+    ],
     intro: "A good CV template supports the information on the page. Start with readability and the application requirements, then choose a visual style you feel comfortable sending.",
     sections: [
       { id: "start-with-the-role", heading: "Read the application instructions first", paragraphs: [
@@ -164,12 +195,18 @@ const coreGuides: Guide[] = [
     takeaway: "Choose the template that makes your information easiest to follow. A clear document is more useful than a crowded one.",
   },
   {
-    slug: "keep-it-focused", title: "How long should a CV be? Make every line count",
+    slug: "keep-it-focused", title: "How long should a CV be? Make every line count", published: "2026-11-07",
     seoTitle: "How Long Should a CV or Resume Be? Keep It Relevant",
     description: "Decide what belongs in your CV, choose a useful length, remove repetition, and give relevant experience room to breathe.",
     category: "Structure & clarity",
     image: { kind: "template", id: "compact", alt: "Compact CV template: a dense single-column layout that puts the job title and employer on one line to fit more on a page", caption: "Compact template, fictional sample content." },
     tool: { href: "/editor/", label: "See your page count live", text: "The editor’s live preview shows every page as it will download, so you can trim with confidence." },
+    faqs: [
+      { question: "How long should a CV be?", answer: "Two A4 pages for most experienced UK applicants and one page for a first job or a US resume. Academic and medical CVs are the main exceptions." },
+      { question: "What should I cut first from a long CV?", answer: "Detail under old or unrelated jobs, duplicated skills, and anything the employer can assume, such as “References available on request”. Keep the facts that support this particular application." },
+      { question: "Is it bad to have white space on a CV?", answer: "No. Margins and space between sections make a page easier to scan. Half an empty page is different: either fill it with relevant evidence or move to a one-page layout." },
+      { question: "Can I shrink the font to fit everything in?", answer: "Avoid going below about 10pt for body text. If the content still does not fit, cut or tighten it; a dense page is harder to read than a slightly shorter one." },
+    ],
     intro: "A useful CV gives the right information enough room. Editing is less about reaching a magic page count and more about helping the reader understand your fit for the opportunity.",
     sections: [
       { id: "choose-a-useful-length", heading: "Use the space your experience needs", paragraphs: [
@@ -199,12 +236,18 @@ const coreGuides: Guide[] = [
     takeaway: "Keep the length that serves your application. Remove repetition and leave room for clear, relevant evidence.",
   },
   {
-    slug: "before-you-send", relatedSlugs: ["common-cv-mistakes"], title: "CV checklist: one last look before you send",
+    slug: "before-you-send", relatedSlugs: ["common-cv-mistakes"], title: "CV checklist: one last look before you send", published: "2026-11-07",
     seoTitle: "CV Checklist — What to Check Before Applying",
     description: "Use this final CV checklist to review contact details, dates, spelling, links, page breaks, and the PDF you send to an employer.",
     category: "Final checks & applications",
     image: { kind: "example", id: "nurse", alt: "Nurse CV example with registration details in the profile and certifications listed with their dates", caption: "A fictional nurse CV from our CV examples, in the Professional template." },
     tool: { href: "/resume-keyword-checker/", label: "Compare your CV with the advert", text: "Before you send, check which terms from the job description your CV already covers." },
+    faqs: [
+      { question: "What should I check before sending a CV?", answer: "Contact details, dates, spelling of employer and tool names, consistent formatting, working links, and that the file opens correctly on another device. Then read it once against the job advert." },
+      { question: "What should I name my CV file?", answer: "Your name and the document type, for example “Priya-Shah-CV.pdf”. Avoid “CV-final-v3” and anything that names a different employer." },
+      { question: "Should I send my CV as a PDF or Word document?", answer: "Send what the employer asks for. If they do not say, a PDF keeps the layout the same on every device." },
+      { question: "How do I proofread my own CV?", answer: "Leave it for a few hours, then read it aloud or from the bottom up, one line at a time. Ask someone else to read it too; they will notice what you have stopped seeing." },
+    ],
     intro: "A short, deliberate review helps you catch the details that are easy to miss while writing. Give the finished document a fresh read before you attach it to an application.",
     sections: [
       { id: "check-your-details", heading: "Make sure someone can reach you", paragraphs: [
@@ -280,28 +323,32 @@ const coreGuides: Guide[] = [
 export function guideText(guide: Guide): string {
   return plainText([guide.intro, guide.quickAnswer || "", ...guide.sections.flatMap(section => [section.heading, ...section.paragraphs, ...(section.bullets || []), section.example || "", ...(section.subsections || []).flatMap(sub => [sub.heading, ...sub.paragraphs, ...(sub.bullets || [])]), ...(section.table ? [section.table.caption, ...section.table.head, ...section.table.rows.flat()] : [])]), guide.checklist?.heading || "", ...(guide.checklist?.items || []), ...(guide.faqs || []).flatMap(faq => [faq.question, faq.answer]), guide.takeaway].join(" "));
 }
-const guides = [...coreGuides, ...earlyCareerGuides, ...applicationGuides, ...countryGuides, ...freeToolGuides, ...writingExampleGuides, ...careerBlogGuides, ...countryBlogGuides];
-export const tips = guides.map(guide => {
+const guides = [...coreGuides, ...earlyCareerGuides, ...applicationGuides, ...countryGuides, ...freeToolGuides, ...writingExampleGuides, ...careerBlogGuides, ...countryBlogGuides, ...scheduledGuides];
+/** Every guide, including scheduled posts that are not live yet. Use `tips` for anything a visitor sees. */
+export const allTips = guides.map(guide => {
   const words = guideText(guide).split(/\s+/).filter(Boolean).length;
   return { ...guide, updated: contentModified(`/tips/${guide.slug}/`), words, readTime: Math.max(2, Math.ceil(words / 200)) };
 });
+/** The guides this build publishes: live ones, plus scheduled posts in a preview build (see scheduled-pages.ts). */
+export const tips = allTips.filter(tip => isVisible(`/tips/${tip.slug}/`));
 export type Tip = typeof tips[number];
+const published = (slugs: readonly string[]) => slugs.filter(slug => tips.some(tip => tip.slug === slug));
 
 /** How the guide index is organised. Every guide appears in exactly one group. */
 export const guideGroups = [
-  { id: "free-tools", heading: "Free CV tools and downloads", text: "No-signup CVs, free PDF downloads, AI options, and keyword matching.", slugs: freeToolGuides.map(guide => guide.slug) },
-  { id: "writing", heading: "Writing your CV", text: "Profiles, summaries, bullet points, projects, skills, and layout.", slugs: ["write-a-clear-profile", "describe-your-experience", "projects-on-a-cv", "keep-it-focused", "choose-your-template", ...writingExampleGuides.map(guide => guide.slug)] },
-  { id: "first-jobs", heading: "Students and first jobs", text: "School, university, graduation, part-time work, and internships.", slugs: ["your-first-cv", "part-time-job-cv", "internship-cv", "high-school-student-resume", "fresh-graduate-cv-checklist"] },
-  { id: "professions", heading: "Writing for your profession", text: "Focused guidance for software, teaching, customer service, and data analysis.", slugs: ["software-engineer-resume-projects", "teacher-cv-personal-statement", "customer-service-resume-skills", "data-analyst-resume-projects"] },
-  { id: "applying", heading: "Cover letters, ATS, and sending", text: "Everything between a finished CV and a sent application.", slugs: ["how-to-write-a-cover-letter", "ats-friendly-cv", "free-ai-resume-checker", "common-cv-mistakes", "before-you-send"] },
-  { id: "countries", heading: "CVs and resumes by country", text: "Local formats and first applications in the UK, US, Canada, and Australia.", slugs: ["resume-vs-cv", "uk-cv-format", "us-resume-format", "canadian-resume-format", "australian-resume-format", ...countryBlogGuides.map(guide => guide.slug)] },
-] as const;
+  { id: "free-tools", heading: "Free CV tools and downloads", text: "No-signup CVs, free PDF downloads, AI options, and keyword matching.", slugs: published(freeToolGuides.map(guide => guide.slug)) },
+  { id: "writing", heading: "Writing your CV", text: "Profiles, summaries, bullet points, projects, skills, and layout.", slugs: published(["write-a-clear-profile", "describe-your-experience", "projects-on-a-cv", "keep-it-focused", "choose-your-template", ...writingExampleGuides.map(guide => guide.slug), "how-to-write-a-cv", "how-to-write-a-resume", "cv-structure", "skills-based-cv", "cv-summary-examples", "personal-statement-word-count", "it-skills-on-a-cv", "hobbies-and-interests-on-a-cv"]) },
+  { id: "first-jobs", heading: "Students and first jobs", text: "School, university, graduation, part-time work, and internships.", slugs: published(["your-first-cv", "part-time-job-cv", "internship-cv", "high-school-student-resume", "fresh-graduate-cv-checklist", "resume-with-no-experience"]) },
+  { id: "professions", heading: "Writing for your profession", text: "Focused guidance for software, teaching, customer service, and data analysis.", slugs: published(["software-engineer-resume-projects", "teacher-cv-personal-statement", "customer-service-resume-skills", "data-analyst-resume-projects"]) },
+  { id: "applying", heading: "Cover letters, ATS, and sending", text: "Everything between a finished CV and a sent application.", slugs: published(["how-to-write-a-cover-letter", "ats-friendly-cv", "free-ai-resume-checker", "common-cv-mistakes", "before-you-send", "cv-references"]) },
+  { id: "countries", heading: "CVs and resumes by country", text: "Local formats and first applications in the UK, US, Canada, and Australia.", slugs: published(["resume-vs-cv", "uk-cv-format", "us-resume-format", "canadian-resume-format", "australian-resume-format", ...countryBlogGuides.map(guide => guide.slug)]) },
+];
 
 /** Editorial next steps first, then other guides in the same group. */
 export function relatedGuides(slug: string, count = 3): Tip[] {
   const current = tips.find(tip => tip.slug === slug);
   const curated = (current?.relatedSlugs || []).flatMap(related => tips.filter(tip => tip.slug === related && related !== slug));
-  const group = guideGroups.find(item => (item.slugs as readonly string[]).includes(slug));
-  const same = tips.filter(tip => tip.slug !== slug && !curated.includes(tip) && (group?.slugs as readonly string[] | undefined)?.includes(tip.slug));
+  const group = guideGroups.find(item => item.slugs.includes(slug));
+  const same = tips.filter(tip => tip.slug !== slug && !curated.includes(tip) && group?.slugs.includes(tip.slug));
   return [...curated, ...same, ...tips.filter(tip => tip.slug !== slug && !curated.includes(tip) && !same.includes(tip))].slice(0, count);
 }

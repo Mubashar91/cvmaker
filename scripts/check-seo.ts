@@ -24,7 +24,7 @@ function canonical(html: string) {
   return [...html.matchAll(/<link\b[^>]*>/gi)].map(match => attributes(match[0])).find(tag => tag.rel === "canonical")?.href;
 }
 const routes: { path: string; image: string; schema?: string; noIndex?: boolean }[] = [
-  { path: "/", image: "folio", schema: "WebApplication" },
+  { path: "/", image: "folio", schema: "SoftwareApplication" },
   { path: studentPage.path, image: "cv-maker-for-students", schema: "FAQPage" },
   { path: noExperiencePage.path, image: "cv-with-no-experience", schema: "FAQPage" },
   { path: toolsHub.path, image: "tools", schema: "CollectionPage" },
@@ -110,6 +110,7 @@ async function main() {
       const href = attributes(match[0]).href;
       if (!href?.startsWith("/") || href.startsWith("//")) continue;
       const pathname = new URL(href, "https://local.invalid").pathname;
+      if (/\.[a-z0-9]+$/i.test(pathname)) continue; // a file download such as a .docx template, not a page
       assert(knownPaths.has(pathname), `${route.path}: internal link points to an unknown page: ${href}`);
     }
     const guide = tips.find(tip => route.path === `/tips/${tip.slug}/`);

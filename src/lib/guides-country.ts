@@ -57,11 +57,11 @@ export const countryGuides: Guide[] = [
     takeaway: "Follow the word the employer uses, and keep the document focused on the job. Only academic and research roles usually need a longer, complete CV.",
   },
   {
-    slug: "uk-cv-format", relatedSlugs: ["uk-student-cv-checklist"], title: "How to write a CV for jobs in the UK", published: "2026-11-09",
-    seoTitle: "UK CV Format: How to Write a CV for Jobs in the UK",
-    description: "Write a CV for UK jobs: the standard British CV format, a free template, what to leave out, length, right to work, and student CVs with GCSEs and A levels.",
+    slug: "uk-cv-format", relatedSlugs: ["uk-student-cv-checklist"], title: "UK CV format: how to write a CV for UK jobs", published: "2026-11-09",
+    seoTitle: "UK CV Format: How to Write a CV for UK Jobs (2026)",
+    description: "The UK CV format for 2026: the standard British structure, a worked example, length, what to leave out, right to work, and a free template to start from.",
     category: "Applying by country",
-    intro: "A UK CV is a short, factual document, usually two A4 pages, that introduces your experience and makes it easy for an employer to shortlist you. British conventions are simple once you know them: no photo, no personal details beyond how to contact you, and a clear focus on evidence.",
+    intro: "The UK CV format is two A4 pages at most, in reverse date order, with a short personal statement at the top and no photo or personal details beyond how to contact you. This guide sets out the structure British employers expect in 2026, shows a worked example of each part, and explains what to leave out and why.",
     image: { kind: "example", id: "teacher", alt: "UK teacher CV example with QTS in the professional title, a short personal statement, and teaching roles listed most recent first", caption: "A fictional UK teacher CV from our CV examples, in the Classic template." },
     tool: { href: "/editor/", label: "Use the free UK CV maker", text: "Two A4 pages, British spelling, and no photo needed. Build your UK CV for free, with no sign-up or watermark." },
     sections: [
@@ -74,6 +74,14 @@ export const countryGuides: Guide[] = [
         "Work experience: job title, employer, dates, and achievements for each role.",
         "Education: qualifications, institutions, and dates.",
         "Skills, plus optional sections such as certifications, languages, or volunteering.",
+      ] },
+      { id: "uk-cv-example", heading: "A UK CV format example, section by section", paragraphs: [
+        "The outline below shows how the top half of a UK CV reads for a fictional office administrator. Notice what is missing as much as what is there: no photo, no date of birth, no full address, and no “Curriculum Vitae” heading. The name is the title of the page.",
+        "For the full method behind each part, from choosing what to include to checking the finished page, see [how to write a CV](/tips/how-to-write-a-cv/). Complete examples for particular jobs are in the [CV examples](/cv-examples/).",
+      ], example: "Priya Shah. Leeds | 07700 900123 | priya.shah@example.com\n\nPersonal statement: Office administrator with four years' experience supporting a 30-person surveying practice. Manage diaries, supplier invoices, and the office's move to Microsoft 365. Looking for an office manager role in a professional services firm.\n\nWork experience: Office Administrator, Hartley & Rowe Surveyors, Leeds, March 2022 – Present. Process around 120 supplier invoices a month in Xero, with month-end queries down from 15 to 4. Organised the move of 30 staff mailboxes and shared files to Microsoft 365 over one weekend.\n\nEducation: BTEC Level 3 Business, Leeds City College, 2018 – 2020. Distinction. 8 GCSEs at grades 8–5, including English and Maths.", exampleLabel: "Fictional UK CV outline" },
+      { id: "personal-statement", heading: "The personal statement at the top", paragraphs: [
+        "British CVs open with a personal statement: three to five lines that say what you do, your strongest evidence, and the kind of role you want. It is the one part of the format with no equivalent heading on some overseas CVs, and it is where a recruiter decides whether to keep reading.",
+        "Write it last, once the rest of the CV is finished, and rewrite it for each application. Our guide to [writing a CV personal statement](/tips/write-a-clear-profile/) has examples for graduates, career changers, and experienced applicants.",
       ] },
       { id: "length-and-layout", heading: "Length, layout, and spelling", paragraphs: [
         "Two A4 pages is the usual length for a UK CV. One page can be enough for school leavers and some graduates; more than two is normally reserved for academic, medical, or very senior roles. A4 is the standard paper size in the UK, and it is the size Folio downloads.",
@@ -107,7 +115,8 @@ export const countryGuides: Guide[] = [
       { question: "How long should a CV be in the UK?", answer: "Usually two A4 pages. School leavers and some graduates can fit everything on one page, and academic or medical CVs can be longer." },
       { question: "Do UK employers want a photo on a CV?", answer: "No. Leave it out unless you are applying for acting, modelling, or presenting work where your appearance is part of the job, or the employer asks for one." },
       { question: "Should I put references on my UK CV?", answer: "No. You do not need referees’ names or the line “References available on request”. Have two referees ready, and give their details when the employer asks." },
-      { question: "Is a personal statement the same as a CV profile?", answer: "Yes. The short introduction at the top of a UK CV can be called a personal statement, personal profile, or profile. Our guide to [writing a CV profile](/tips/write-a-clear-profile/) has examples." },
+      { question: "Is a personal statement the same as a CV profile?", answer: "Yes. The short introduction at the top of a UK CV can be called a personal statement, personal profile, or profile. Our guide to [writing a CV personal statement](/tips/write-a-clear-profile/) has examples." },
+      { question: "What is the correct CV format in the UK?", answer: "Reverse chronological: contact details, a personal statement, work experience with the most recent job first, education, then skills. Students and recent graduates put education before work experience. Keep it to two A4 pages." },
     ],
     takeaway: "Keep a UK CV to two A4 pages, lead with a personal statement written for the job, and leave out personal details the employer does not need.",
   },
@@ -187,14 +196,15 @@ export const countryGuides: Guide[] = [
   },
   {
     slug: "canadian-resume-format", title: "How to write a Canadian resume", published: "2026-11-09",
-    seoTitle: "Canadian Resume Format: How to Write a Resume",
-    description: "Write a resume for jobs in Canada: the Canadian resume format, length, and a free template, what to leave out, bilingual skills, and advice for newcomers.",
+    seoTitle: "Canadian CV & Resume Format (2026) + Free Template",
+    description: "The Canadian CV and resume format for 2026: what employers expect, length, what to leave out, bilingual skills, advice for newcomers, and a free template.",
     category: "Applying by country",
     intro: "A Canadian resume is a focused, one- or two-page document that shows your experience and results in reverse chronological order. Its conventions are close to the American resume, with a few Canadian details: no personal information such as age or a photo, consistent Canadian spelling, and room for language skills and volunteer work.",
     image: { kind: "template", id: "professional", alt: "Professional CV template: a formal single-column layout with serif headings and fine rules, suited to a Canadian resume", caption: "Professional template, fictional sample content." },
     tool: { href: "/resume-skills/", label: "Find skills for your resume", text: "Canadian employers look for clear, relevant skills. Browse common skills for your job and add the ones you can back up." },
     sections: [
-      { id: "canadian-structure", heading: "The standard Canadian resume format", paragraphs: [
+      { id: "canadian-structure", heading: "Canadian CV format: what employers expect", paragraphs: [
+        "In Canada the document is called a resume, and “CV” usually means the long academic record used for university and research posts. If you are applying from the UK, Pakistan, India, or the Gulf, the Canadian CV format an employer has in mind is this shorter resume: one or two pages, newest job first, and no personal details beyond how to contact you.",
         "Most Canadian resumes open with contact details and a short professional summary, followed by work experience, education, and skills. Add certifications, volunteer experience, and languages when they support the application.",
       ], bullets: [
         "Contact details: name, phone, email, city and province, and a LinkedIn profile.",

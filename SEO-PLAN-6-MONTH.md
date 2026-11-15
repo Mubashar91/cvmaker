@@ -26,6 +26,18 @@ Update this table as work ships. When a page changes substantively, also add its
 | H | `/cv-examples/computer-science-co-op/` (new) | Week 11 (25–31 Jan) | Built 14 Nov; goes live 28 Jan 2027 | Overlap checked: no existing page covers a Canadian CS co-op resume from class projects. Scheduled in `scheduled-pages.ts` |
 | I | `/ai-cv-job-match/` | Week 13 (8–14 Feb) | Shipped 14 Nov (early) | Exact free allowance (15 checks, 10 improved CVs a day, 3 a minute) and a worked fictional advert with a shortened evidence report |
 
+### SEO fixes, 15 November 2026
+
+Shipped together on 15 Nov (see `content-dates.ts` for the pages whose dates changed):
+
+- `/ai-cv-job-match/` retitled "Free ATS Resume Checker"; `/resume-keyword-checker/` keeps "resume keyword checker" and links to it for a full ATS check.
+- `/tips/write-a-clear-profile/` retargeted to "CV personal statement" with five examples; links to `/resume-summary-builder/` for US summaries and to `/personal-statement-examples/` once that is live.
+- `/tips/canadian-resume-format/` now also targets "Canadian CV format"; `/canadian-cv-format/` was removed before going live.
+- `/tips/uk-cv-format/` and `/tips/us-first-job-resume/` have new titles, intros, and worked examples.
+- All 40 template pages have 900+ words (`npx tsx scripts/check-template-content.ts` reports the count and fails on a shared paragraph).
+- Ten blog posts are scheduled under `/tips/` from 21 Nov to 23 Dec 2026 (`scheduled-pages.ts`, content in `guides-scheduled*.ts`). `/tips/how-to-write-a-cv/` is the UK pillar and `/tips/how-to-write-a-resume/` the US pillar.
+- Unknown subdomains return 410 through `api/gone.mjs` and a host rule in `vercel.json`. **Owner action:** add `*.freecvmaker.online` as a domain on the Vercel project, or the rule never runs.
+
 ### Codebase check, 12 November 2026
 
 These facts came from the repository and the live site. They adjust parts of the plan below.
@@ -57,7 +69,7 @@ The owner added `freecvmaker.online — Keyword Targeting Plan - Keyword Plan.cs
 Overlaps with this plan:
 - **D vs `/templates/clarity/`.** The CSV makes Clarity the single "ATS-friendly CV template" page. D keeps `/templates/category/ats-friendly/` as the collection page. The two link to each other.
 - **F vs `/teacher-cv-format/` (live 30 Nov).** That page targets schools in Pakistan. F stays the UK ECT example. The two link to each other.
-- **`/canadian-cv-format/` (live 26 Nov) vs the two Canada guides.** The new page is for applicants from Pakistan and India, and links to both guides.
+- **`/canadian-cv-format/` removed 15 Nov, before its go-live date.** It competed with `/tips/canadian-resume-format/`, which now targets "Canadian CV format" as well; the Pakistan and UAE pages link to that guide instead.
 - **`/templates/`.** It now targets "CV template UK" and "free CV template". `/cv-template-word/` (live 19 Nov) owns the "CV template Word" queries.
 
 ---

@@ -473,3 +473,11 @@
 /* Long, specific button labels wrap on narrow screens instead of widening the page. */
 .summary-template-grid li { min-width: 0; }
 .summary-template-grid .button, .landing-actions .button { max-width: 100%; white-space: normal; text-align: left; }
+
+/* /ai-cv-job-match/: the report and the improved CV arrive 10–40 seconds after a click, so their
+   space is reserved up front and the page below does not jump when they render (CLS). */
+.match-output { min-height: 620px; }
+.match-notices { min-height: 46px; }
+.match-notices .notice { margin-top: 0; }
+.match-output .tailor-loading { min-height: 64px; }
+@media (max-width: 760px) { .match-output { min-height: 78vh; } }

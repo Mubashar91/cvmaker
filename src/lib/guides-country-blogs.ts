@@ -49,18 +49,31 @@ export const countryBlogGuides: Guide[] = [
     takeaway: "Show accurate education details and relevant responsibilities, protect private information, and check the exact document the employer will receive.",
   },
   {
-    slug: "us-first-job-resume", title: "How to organise a US resume for your first job", published: "2026-11-09",
+    slug: "us-first-job-resume", title: "How to make a resume for your first job", published: "2026-11-09",
     sourcesChecked: BLOG_SOURCES_CHECKED,
-    seoTitle: "US First-Job Resume Format With No Experience",
-    description: "Organise an entry-level US resume using education, projects, activities, and evidence. Includes a fictional example and an honest guide to PDF limits.",
+    seoTitle: "How to Make a Resume for Your First Job (+ Example)",
+    description: "How to make a resume for your first job: the sections to include, the order to put them in, a full fictional example, and what to check before you upload.",
     category: "Applying by country",
-    intro: "A first US resume can be useful without a paid job history. The key is making education, activities, and project work understandable in their actual settings. Start with a concise outline, then check the vacancy's file requirements before investing time in the final layout.",
-    quickAnswer: "Use standard headings and relevant education, projects, volunteering, or activities. Describe your own tasks and dates clearly. Check the employer's requested file type and size: Folio exports A4 PDF CVs, alongside editable Word files; US Letter CV output is not offered. Use another output workflow when the request requires it.",
+    intro: "To make a resume for your first job, you need one page, five plain sections, and evidence from school, activities, and any work you have done, paid or not. This guide gives you the order to follow, a complete fictional example to compare with, and the file checks that matter for US employers before you upload anything.",
+    quickAnswer: "Put your contact details first, then a two-line objective, education, experience from activities or volunteering, and skills. Use standard headings and relevant education, projects, volunteering, or activities. Describe your own tasks and dates clearly. Check the employer's requested file type and size: Folio exports A4 PDF CVs, alongside editable Word files; US Letter CV output is not offered. Use another output workflow when the request requires it.",
     checklist: { heading: "Check the first-job resume and upload", items: ["Activities are distinguished from paid employment.", "Education status and expected completion dates are accurate.", "Each skill connects to an entry or demonstrable task.", "The employer accepts the file type and paper size you will submit.", "Any fields filled from the upload have been reviewed and corrected."] },
     relatedSlugs: ["us-resume-format", "high-school-student-resume", "cv-pdf-download-checklist"],
     image: { kind: "template", id: "clarity", alt: "Clarity resume template with a plain single-column layout and standard headings", caption: "Clarity template, fictional example content; Folio CV output is A4." },
     tool: { href: "/cv-with-no-experience/", label: "Start a first-job resume", text: "Create a plain education-first CV and check whether its A4 PDF format fits the employer's request." },
     sections: [
+      { id: "what-to-include", heading: "What to put on a resume for your first job", paragraphs: [
+        "A first-job resume has the same parts as any other US resume; the difference is which part does the heavy lifting. With little or no paid work, education and activities move up, and the experience heading widens to cover anything where you had a responsibility and someone relied on you.",
+        "Keep it to one page. A hiring manager for an entry-level role is looking for three things: that you can be contacted, that you are available for the hours, and that you have turned up and done something reliably before. If you have no paid work at all, the [resume with no experience guide](/tips/resume-with-no-experience/) goes further into that situation, and [how to write a resume](/tips/how-to-write-a-resume/) covers the full process for every career stage.",
+      ], bullets: [
+        "Contact details: name, phone, a sensible email address, and city and state. No photo, age, or full street address.",
+        "Objective: two lines naming the job you want and the strongest thing you bring to it.",
+        "Education: school, expected graduation date, and GPA only if it helps you.",
+        "Experience: volunteering, clubs, sports, babysitting, yard work, or school projects, each with dates and two or three bullet points.",
+        "Skills: tools and practical abilities you have actually used, such as a cash register, Google Sheets, or conversational Spanish.",
+      ] },
+      { id: "first-job-example", heading: "A full first-job resume example", paragraphs: [
+        "This fictional example is for a high school junior applying for a part-time job at a grocery store. Nothing in it is a paid job, and every line still tells the manager something useful: she handles money, she turns up every week, and she is free at the times the store is busiest.",
+      ], example: "Maya Torres. Austin, TX | (512) 555-0142 | maya.torres@example.com\n\nObjective: High school junior looking for a part-time courtesy clerk position. Available weekday evenings after 4pm and all day on weekends.\n\nEducation: Lakeview High School, Austin, TX. Expected graduation: May 2028. GPA 3.6.\n\nExperience: Concession stand volunteer, Lakeview Athletics Boosters, Aug 2025 – Present. Take orders and handle cash and card payments for up to 200 customers at home games. Count the cash drawer with an adult volunteer at closing; balanced on every shift this season.\n\nYearbook committee member, Lakeview High School, Sept 2025 – Present. Collect and label photos from 14 clubs and meet the printer's monthly deadlines.\n\nBabysitter, two neighbor families, 2024 – Present. Look after two children aged 4 and 7 on weekend evenings, including meals and bedtime routines.\n\nSkills: Cash handling, customer service, Google Docs and Sheets, conversational Spanish.", exampleLabel: "Fictional first-job resume" },
       { id: "worked-example", heading: "Worked example: build a first-job resume around two activities", paragraphs: [
         "Suppose an applicant has a school technology project and regular volunteer work at a community event. The vacancy involves answering questions and keeping simple records. The volunteer activity may deserve more space than the technical project, even though the project took longer. Relevance determines the emphasis.",
         "Use the outline below as a selection guide, not a promise that every employer wants the same sections. Add genuine paid work if you have it. If an application form asks separately about employment, answer that question accurately rather than treating every resume activity as a job.",
@@ -87,6 +100,8 @@ export const countryBlogGuides: Guide[] = [
       ] },
     ],
     faqs: [
+      { question: "How long should a resume for a first job be?", answer: "One page. A first-job resume rarely needs more, and a single full page looks stronger than a second page with a few lines on it." },
+      { question: "What do I put under experience if I have never had a job?", answer: "Anything where you had a responsibility: volunteering, school clubs, sports teams, babysitting, yard work, or a class project. Give each one a title, the organization or setting, dates, and two or three bullet points about what you did." },
       { question: "Can volunteering go on a first US resume?", answer: "Yes. Label the setting accurately and describe the responsibilities that relate to the job. Do not present unpaid activity as paid employment." },
       { question: "Does Folio download US Letter resumes?", answer: "No. CV downloads are A4 PDF. Check the employer's file and paper-size instructions before using that output." },
       { question: "Should volunteer activity be entered as paid employment in a form?", answer: "No. Follow the form's wording and label the activity accurately. The resume can still include relevant volunteering under an appropriate heading." },

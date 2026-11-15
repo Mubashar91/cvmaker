@@ -11,13 +11,13 @@ export const tools = [
   {
     path: "/resume-keyword-checker/", name: "Resume keyword checker", icon: "search",
     title: "Free Resume Keyword Checker for Job Descriptions",
-    description: "Check your resume against a job description for free. See matching and missing keywords and how to check ATS compatibility. Nothing is uploaded.",
+    description: "A free resume keyword checker: paste a job description and see which keywords your resume covers and which are missing. Runs in your browser, no upload.",
     summary: "Compare your CV with a job description and see which keywords you cover and which are missing.",
   },
   {
     path: "/ai-cv-job-match/", name: "AI CV job match", icon: "sparkles",
-    title: "Free AI CV Checker — Match Your CV to a Job",
-    description: "Check your CV against a job description with free AI help: see which requirements you meet with evidence, what is missing, and what to improve.",
+    title: "Free ATS Resume Checker — Match Your CV to a Job",
+    description: "Free ATS resume checker with no sign-up: match your CV to a job description and see the requirements you meet, what is missing, and what to fix.",
     summary: "Paste a job advert and get an AI report on your CV: met requirements, gaps, and honest improvements.",
   },
   {

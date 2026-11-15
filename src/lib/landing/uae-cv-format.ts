@@ -86,7 +86,7 @@ export const uaeCvFormat: LandingPage = {
       id: "from-pakistan-india", heading: "Applying to UAE jobs from Pakistan or India",
       paragraphs: [
         "Start from the CV you'd use at home, then remove what UAE employers don't need: your father's name, CNIC or Aadhaar number, and long school results. Keep your degree and professional qualifications, and add the visa line so it's clear you'll need sponsorship. The [Pakistani CV format](/cv-format-pakistan/) shows the starting point.",
-        "Also considering Canada? The rules there are stricter again, with no photo or nationality at all. The [Canadian CV format](/canadian-cv-format/) covers that version, and the [CV templates with a photo](/templates/category/with-photo/) suit UAE applications where you'd like to include one.",
+        "Also considering Canada? The rules there are stricter again, with no photo or nationality at all. The [Canadian CV format](/tips/canadian-resume-format/) covers that version, and the [CV templates with a photo](/templates/category/with-photo/) suit UAE applications where you'd like to include one.",
       ],
     },
   ],
@@ -100,7 +100,7 @@ export const uaeCvFormat: LandingPage = {
   ],
   related: [
     { href: "/cv-format-pakistan/", label: "Pakistani CV format" },
-    { href: "/canadian-cv-format/", label: "Canadian CV format" },
+    { href: "/tips/canadian-resume-format/", label: "Canadian CV format" },
     { href: "/templates/category/with-photo/", label: "CV templates with a photo" },
     { href: "/cv-template-word/", label: "UK CV template for Word" },
   ],

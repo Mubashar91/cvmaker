@@ -264,7 +264,7 @@
 .template-extra .article { padding-left: 0; padding-right: 0; margin-left: 0; }
 .template-extra .article h2 { margin-top: 0; }
 /* Jobs that suit a template, beside its ATS verdict. */
-.template-fit { padding-top: 0; }
+.template-fit, .template-avoid, .template-practical { padding-top: 0; }
 .fit-jobs { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
 .fit-jobs li { padding-left: 16px; border-left: 3px solid var(--line-strong); font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
 .fit-jobs strong { color: var(--ink); font-weight: 650; }
