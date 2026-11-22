@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 import { useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { CopyButton, TextInput } from "./tool-fields";
@@ -27,7 +28,7 @@ export function BulletPointBuilder() {
     setDraft(null); setNotice("Fictional example loaded. Replace these details with your own before using the bullet.");
   }
   return <div className="tool-workspace">
-    <form className="tool-form" onSubmit={event => { event.preventDefault(); setDraft(buildBullet(details)); setNotice("Bullet point ready to review."); }}>
+    <form className="tool-form" onSubmit={event => { event.preventDefault(); setDraft(buildBullet(details)); setNotice("Bullet point ready to review."); trackEvent("tool_used", { tool: "bullet-point-builder" }); }}>
       <section className="tool-step" aria-labelledby="bullet-details"><div className="tool-step-head"><h2 id="bullet-details"><span className="step-number">1</span>What did you do?</h2></div>
         <p className="tool-intro">Use a job, project, volunteer role, or everyday responsibility. The builder joins your words into one sentence.</p>
         <TextInput label="Action verb" value={details.action} onChange={value => set("action", value)} placeholder="e.g. Organised" hint="Use present tense for ongoing work or past tense for completed work." maxLength={60} />

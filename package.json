@@ -22,6 +22,7 @@
     "ats:sample": "tsx scripts/build-ats-sample.ts",
     "seo:check": "tsx scripts/check-seo.ts",
     "seo:indexnow": "node scripts/indexnow-ping.mjs",
+    "seo:gsc-log": "node scripts/gsc-weekly-log.mjs",
     "guides:screenshots": "tsx scripts/capture-guide-screenshots.ts"
   },
   "dependencies": {

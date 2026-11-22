@@ -7,8 +7,8 @@ const page = tool("/ai-cv-job-match/");
 export const metadata = pageMetadata({ title: page.title, description: page.description, path: page.path, image: "/social/tools/ai-cv-job-match.png" });
 
 export default function JobMatchPage() {
-  return <ToolPage path={page.path} heading="Free ATS resume checker: match your CV to a job"
-    intro="A free ATS resume checker with no sign-up. Paste a job description, add your CV, and get an AI report: the requirements you already demonstrate with evidence from your own CV, the ones that are missing or unclear, and honest suggestions for improving your summary, skills, and experience. Or get an improved version of your CV for the job, ready to preview, edit, and download. Nothing is sent until you choose."
+  return <ToolPage path={page.path} heading="Free AI CV checker: match your CV to a job"
+    intro="A free AI CV checker and ATS resume check with no sign-up. Paste a job description, add your CV, and get an AI report: the requirements you already demonstrate with evidence from your own CV, the ones that are missing or unclear, and honest suggestions for improving your summary, skills, and experience. Or get an improved version of your CV for the job, ready to preview, edit, and download. Nothing is sent until you choose."
     points={["Evidence from your own CV", "An improved CV for the job", "Nothing sent until you choose", "Free, no sign-up"]}
     featureList={["Requirement-by-requirement match with evidence quoted from the CV", "Missing and unclear requirements with honest advice", "Suggested improvements for the summary, skills, and experience sections", "Optional wording changes to review and copy", "An improved CV reworded for the advert, with a preview, before-and-after comparison, and PDF or Word download", "Uses the CV open in Folio’s editor or text read from a PDF or DOCX on your device"]}
     guide={[
@@ -17,6 +17,14 @@ export default function JobMatchPage() {
         "The report has four parts: requirements you demonstrate, each with the evidence found in your CV; requirements that are missing or unclear; suggested improvements to your summary, skills, and experience sections; and optional wording changes you can review and copy. The AI is instructed to use only what your CV says and never to invent experience, employers, dates, or qualifications.",
         "Unlike the [keyword checker](/resume-keyword-checker/), which compares exact words on your device, the AI reads meaning: it can connect “led a team of five” with a leadership requirement even when the words differ. Use the keyword checker for a quick, fully private pass, and this tool when you want a deeper read.",
       ], example: { label: "What a match looks like", text: "Requirement: Experience supporting customers by email and phone.\nEvidence: “Handled 40–60 customer emails and calls a day, resolving billing and delivery questions at a first contact rate of 85%.”\n\nMissing or unclear: The advert asks for CRM experience. The CV mentions “logging tickets” but names no system. If you used one, name it in the role where you used it; if not, be ready to address it in your cover letter." } },
+      { id: "which-checker", heading: "AI CV checker or keyword checker: which to use when", paragraphs: [
+        "Both tools are free and need no sign-up. They answer different questions: the keyword checker asks whether the advert’s words appear in your CV, and this AI CV checker asks whether your CV shows evidence for each requirement. Pick by situation:",
+      ], bullets: [
+        "Applying to many similar jobs: run the [keyword checker](/resume-keyword-checker/) on every advert, and keep the AI check for the role you care about most.",
+        "Changing careers: start with the AI check. Transferable experience rarely uses an advert’s exact words, so a word count undersells it.",
+        "Uploading to a strict online portal: run both, then add a missing keyword only where your experience genuinely supports it.",
+        "Keeping everything on your device: use the keyword checker alone. Nothing it reads leaves your browser.",
+      ] },
       { id: "ats-check", heading: "What an ATS check can and cannot tell you", paragraphs: [
         "An applicant tracking system (ATS) stores applications and lets recruiters search and filter them, usually by the skills, tools, and qualifications named in the advert. So a useful ATS check has two halves: whether the text of your CV can be read cleanly, and whether it contains evidence for what the job asks for. This page covers the second half in depth, requirement by requirement.",
         "For the first half, the layout and file itself, follow [how to make your CV ATS-friendly](/tips/ats-friendly-cv/): one reading order, standard section headings, and real text instead of images. If you only want to compare exact wording, the [resume keyword checker](/resume-keyword-checker/) lists matching and missing terms instantly in your browser, with nothing sent anywhere.",

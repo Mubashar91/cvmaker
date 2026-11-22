@@ -73,9 +73,9 @@ const coreGuides: Guide[] = [
     takeaway: "A good personal statement sets up the evidence in the rest of your CV. Be specific, keep it brief, and use your own voice.",
   },
   {
-    slug: "describe-your-experience", title: "How to describe work experience on your CV", published: "2026-11-07",
+    slug: "describe-your-experience", relatedSlugs: ["canadian-newcomer-resume"], title: "How to describe work experience on your CV", published: "2026-11-07",
     seoTitle: "How to Write Work Experience on a CV (With Examples)",
-    description: "Present work experience clearly with relevant responsibilities, honest achievements, action-led bullet points, and consistent job details.",
+    description: "How to write work experience on a CV: relevant responsibilities, honest achievements, action-led bullet points, and consistent job details, with examples.",
     category: "Experience & achievements",
     image: { kind: "example", id: "project-manager", alt: "Project manager CV example where each role lists achievements as short, action-led bullet points with dates aligned to the right", caption: "A fictional project manager CV from our CV examples, in the Edge template." },
     tool: { href: "/resume-bullet-point-generator/", label: "Build an experience bullet point", text: "Combine an action, task, and optional result from your own experience, then edit and copy the line." },
@@ -115,8 +115,8 @@ const coreGuides: Guide[] = [
   },
   {
     slug: "your-first-cv", title: "Build your first CV, even without work experience", published: "2026-11-07",
-    seoTitle: "How to Write a CV With No Experience",
-    description: "Create your first CV using education, projects, skills, volunteering, and part-time work. Practical guidance for students and graduates.",
+    seoTitle: "How to Write a CV With No Experience (Examples)",
+    description: "Write your first CV with no experience using education, projects, skills, volunteering, and part-time work. Practical guidance and examples for students.",
     category: "Students & first applications",
     image: { kind: "example", id: "student", alt: "Student CV example with education first, followed by projects, a part-time job, and volunteering", caption: "A fictional student CV from our CV examples, in the Student template." },
     tool: { href: "/cv-maker-for-students/", label: "Open the student CV maker", text: "Start with an education-first layout made for students, school leavers, and graduates." },
@@ -155,7 +155,7 @@ const coreGuides: Guide[] = [
   },
   {
     slug: "choose-your-template", title: "How to choose a CV template that fits the role", published: "2026-11-07",
-    seoTitle: "How to Choose a Professional CV Template",
+    seoTitle: "How to Choose a CV Template That Fits the Role",
     description: "Compare traditional, modern, minimal, creative, and student CV layouts. Choose a template that makes your experience clear and easy to follow.",
     category: "Templates & presentation",
     image: { kind: "template", id: "summit", alt: "Summit CV template with a full-width colour header above a tinted side column for contact details, education, and skills", caption: "Summit template, fictional sample content. One of 40 free layouts in the editor." },
@@ -197,7 +197,7 @@ const coreGuides: Guide[] = [
   {
     slug: "keep-it-focused", title: "How long should a CV be? Make every line count", published: "2026-11-07",
     seoTitle: "How Long Should a CV or Resume Be? Keep It Relevant",
-    description: "Decide what belongs in your CV, choose a useful length, remove repetition, and give relevant experience room to breathe.",
+    description: "How long a CV should be in the UK and a resume in the US: decide what belongs, choose a useful length, cut repetition, and give relevant experience room.",
     category: "Structure & clarity",
     image: { kind: "template", id: "compact", alt: "Compact CV template: a dense single-column layout that puts the job title and employer on one line to fit more on a page", caption: "Compact template, fictional sample content." },
     tool: { href: "/editor/", label: "See your page count live", text: "The editor’s live preview shows every page as it will download, so you can trim with confidence." },
@@ -238,7 +238,7 @@ const coreGuides: Guide[] = [
   {
     slug: "before-you-send", relatedSlugs: ["common-cv-mistakes"], title: "CV checklist: one last look before you send", published: "2026-11-07",
     seoTitle: "CV Checklist — What to Check Before Applying",
-    description: "Use this final CV checklist to review contact details, dates, spelling, links, page breaks, and the PDF you send to an employer.",
+    description: "Use this final CV checklist before you apply: contact details, dates, spelling, links, page breaks, and the PDF or Word file you send to an employer.",
     category: "Final checks & applications",
     image: { kind: "example", id: "nurse", alt: "Nurse CV example with registration details in the profile and certifications listed with their dates", caption: "A fictional nurse CV from our CV examples, in the Professional template." },
     tool: { href: "/resume-keyword-checker/", label: "Compare your CV with the advert", text: "Before you send, check which terms from the job description your CV already covers." },
@@ -278,7 +278,7 @@ const coreGuides: Guide[] = [
   },
   {
     slug: "free-ai-resume-checker", title: "Check your CV against a job with AI, honestly",
-    seoTitle: "Free AI Resume Checker: Check Your CV Against a Job",
+    seoTitle: "What an AI Resume Checker Can and Can't Tell You",
     description: "Use a free AI resume checker honestly: what AI can verify in your CV, what it gets wrong, and how to apply its suggestions without inventing anything.",
     category: "Final checks & applications",
     published: "2026-11-11",

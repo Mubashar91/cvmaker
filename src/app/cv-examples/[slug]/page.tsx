@@ -21,6 +21,7 @@ import { contentModified } from "@/lib/content-dates";
 import { isEarlyPreview } from "@/lib/scheduled-pages";
 import { breadcrumbSchema, formatDate, pageMetadata } from "@/lib/seo";
 import { cvExampleSchema, faqSchema } from "@/lib/structured-data";
+import { exampleFaqs, exampleWhy } from "@/lib/cv-example-notes";
 
 // Only published examples are built (see scheduled-pages.ts); any other slug is a real 404.
 export const dynamicParams = false;
@@ -35,22 +36,27 @@ export default async function CVExamplePage({ params }: { params: Promise<{ slug
   const path = `/cv-examples/${slug}/`; const updated = contentModified(path);
   const template = templateById(example.template); const job = example.job.toLowerCase();
   const guideSlugs = [...new Set([...example.guides, ...(slug === "teacher" ? ["teacher-cv-personal-statement"] : [])])];
-  const guides = guideSlugs.map(guideSlug => tips.find(tip => tip.slug === guideSlug)!);
+  // flatMap: a scheduled guide that this build does not publish yet is simply left out.
+  const guides = guideSlugs.flatMap(guideSlug => tips.filter(tip => tip.slug === guideSlug));
+  // Questions written into the example itself win; otherwise the job's questions from cv-example-notes.
+  const faqs = example.faqs?.length ? example.faqs : exampleFaqs[slug] ?? [];
+  const why = exampleWhy[slug] ?? [];
   const sections = [
+    { id: "full-example", heading: `The ${job} CV example in full` },
     { id: "profile-examples", heading: `${example.job} CV profile examples` },
     { id: "bullet-points", heading: `${example.job} CV bullet points` },
     { id: "skills", heading: `Skills for a ${job} CV` },
     { id: "tips", heading: `Tips for writing a ${job} CV` },
     { id: "template", heading: example.templateSection?.heading ?? "The template in this example" },
-    ...(example.faqs?.length ? [{ id: "faq", heading: `${example.job} CV questions` }] : []),
+    ...(faqs.length ? [{ id: "faq", heading: `${example.job} CV questions` }] : []),
   ];
   // The optional second example sits after the bullet points; sections[] keeps its fixed positions.
   const extra = example.extraExample;
-  const toc = extra ? [...sections.slice(0, 2), { id: extra.id, heading: extra.heading }, ...sections.slice(2)] : sections;
+  const toc = extra ? [...sections.slice(0, 3), { id: extra.id, heading: extra.heading }, ...sections.slice(3)] : sections;
   return <><Header /><main id="main-content">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "CV examples", path: "/cv-examples/" }, { name: `${example.job} CV example`, path: `/cv-examples/${slug}/` }])} />
     <StructuredData data={cvExampleSchema(example)} />
-    {example.faqs?.length ? <StructuredData data={faqSchema(example.faqs)} /> : null}
+    {faqs.length ? <StructuredData data={faqSchema(faqs)} /> : null}
     <ScheduledBanner path={path} />
     <section className="template-detail-hero"><div className="container template-detail-grid">
       <div className="template-detail-copy">
@@ -69,16 +75,20 @@ export default async function CVExamplePage({ params }: { params: Promise<{ slug
       <nav className="guide-toc" aria-label="On this page"><h2>On this page</h2>{toc.map(section => <a key={section.id} href={`#${section.id}`}>{section.heading}</a>)}</nav>
       <article className="article">
         <div className="article-meta example-meta"><Link href="/about/" rel="author"><FileText size={15} />By {siteOperator.name}</Link><span><Clock3 size={15} />Updated <time dateTime={updated}>{formatDate(updated)}</time></span></div>
-        <section id="profile-examples"><h2>{sections[0].heading}</h2><p>The first version is used in the example CV above; the alternatives show how a {job} profile reads at other stages.</p>
+        <section id="full-example"><h2>{sections[0].heading}</h2><p>Every line of the CV in the preview above, as text you can read and adapt. The person and employers are fictional.</p>
+          <SampleDocument cv={exampleCV(example)} label={`Fictional ${job} CV for ${example.person.name}`} />
+          {why.length > 0 && <><h3>Why this {job} CV works</h3><ul>{why.map(note => <li key={note}>{note}</li>)}</ul></>}
+        </section>
+        <section id="profile-examples"><h2>{sections[1].heading}</h2><p>The first version is used in the example CV above; the alternatives show how a {job} profile reads at other stages.</p>
           <aside className="article-example"><span>Used in the example CV</span><p>{example.summary}</p></aside>
           {example.profiles.map(profile => <aside className="article-example" key={profile.label}><span>{profile.label}</span><p>{profile.text}</p></aside>)}
         </section>
-        <section id="bullet-points"><h2>{sections[1].heading}</h2><p>Models for a {job} CV, not lines to copy: swap in your own numbers, settings, and tools, or build one from your own facts with the <Link href="/resume-bullet-point-generator/">bullet point builder</Link>.</p><ul>{example.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></section>
+        <section id="bullet-points"><h2>{sections[2].heading}</h2><p>Models for a {job} CV, not lines to copy: swap in your own numbers, settings, and tools, or build one from your own facts with the <Link href="/resume-bullet-point-generator/">bullet point builder</Link>.</p><ul>{example.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></section>
         {extra && <section id={extra.id}><h2>{extra.heading}</h2><p><RichText text={extra.intro} /></p><SampleDocument cv={sampleCV(extra.cv)} label={`Fictional CV for ${extra.cv.person.name}`} /><h3>Why this example works</h3><ul>{extra.notes.map((note, index) => <li key={index}>{note}</li>)}</ul><div className="landing-actions"><UseExampleButton cv={sampleCV(extra.cv)} className="button dark">Edit this example free</UseExampleButton></div></section>}
-        <section id="skills"><h2>{sections[2].heading}</h2><div className="skill-columns">{example.skillGroups.map(group => <div key={group.label}><h3>{group.label}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}</div></section>
-        <section id="tips"><h2>{sections[3].heading}</h2>{example.tips.map(tip => <div key={tip.heading}><h3>{tip.heading}</h3><p>{tip.text}</p></div>)}</section>
-        <section id="template"><h2>{sections[4].heading}</h2>{example.templateSection && <p>{example.templateSection.text}</p>}<p>This example uses the <Link href={`/templates/${template.id}/`}>{template.name} template</Link>. {templateDetails[template.id].layout} Any of the {templates.length} templates can take this content without retyping.</p></section>
-        {example.faqs?.length ? <section id="faq" className="article-faq"><h2>{example.job} CV questions</h2><FaqList faqs={example.faqs} /></section> : null}
+        <section id="skills"><h2>{sections[3].heading}</h2><div className="skill-columns">{example.skillGroups.map(group => <div key={group.label}><h3>{group.label}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}</div></section>
+        <section id="tips"><h2>{sections[4].heading}</h2>{example.tips.map(tip => <div key={tip.heading}><h3>{tip.heading}</h3><p>{tip.text}</p></div>)}</section>
+        <section id="template"><h2>{sections[5].heading}</h2>{example.templateSection && <p>{example.templateSection.text}</p>}<p>This example uses the <Link href={`/templates/${template.id}/`}>{template.name} template</Link>. {templateDetails[template.id].layout} Any of the {templates.length} templates can take this content without retyping.</p></section>
+        {faqs.length ? <section id="faq" className="article-faq"><h2>{example.job} CV questions</h2><FaqList faqs={faqs} /></section> : null}
         <aside className="callout"><p>Every person, employer, and figure in this {job} example is fictional.</p></aside>
         <div className="article-cta"><span>Start from this example, then make it yours.</span><UseExampleButton cv={exampleCV(example)} className="button dark">Edit the {job} example</UseExampleButton></div>
       </article>

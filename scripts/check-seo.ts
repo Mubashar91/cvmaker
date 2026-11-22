@@ -10,6 +10,7 @@ import { cvExamples } from "../src/lib/cv-examples";
 import { landingPages } from "../src/lib/landing-pages";
 import { noExperiencePage, studentPage, tools, toolsHub } from "../src/lib/tools";
 import { noindexTemplates } from "../src/lib/template-details";
+import { sitemapFile, sitemapSectionIds } from "../src/lib/sitemap-sections";
 
 function decode(value: string) {
   return value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -134,9 +135,15 @@ async function main() {
   }
   const icon = await loadImage(await readFile("out/apple-touch-icon.png"));
   assert.equal(icon.width, 180); assert.equal(icon.height, 180);
-  const sitemap = await readFile("out/sitemap.xml", "utf8"), robots = await readFile("out/robots.txt", "utf8");
-  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1]));
+  const locs = (xml: string) => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1]));
+  const index = await readFile("out/sitemap.xml", "utf8"), robots = await readFile("out/robots.txt", "utf8");
+  // /sitemap.xml is a sitemap index; every page URL lives in exactly one section sitemap.
+  const sectionFiles = locs(index);
+  const urls = (await Promise.all(sectionFiles.map(loc => readFile(join("out", new URL(loc).pathname), "utf8")))).flatMap(locs);
   if (origin) {
+    assert(index.includes("<sitemapindex"), "/sitemap.xml must be a sitemap index");
+    assert.deepEqual(sectionFiles, sitemapSectionIds.map(id => new URL(sitemapFile(id), origin).href), "Sitemap index must list every section sitemap");
+    assert.equal(urls.length, new Set(urls).size, "A page must appear in only one section sitemap");
     assert.deepEqual(new Set(urls), new Set(routes.filter(route => !route.noIndex).map(route => new URL(route.path, origin).href)), "Sitemap must include every public page and exclude the editor");
     assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), "robots.txt must point to the sitemap");
   } else assert.equal(urls.length, 0, "A domain-free build must not publish invented sitemap URLs");

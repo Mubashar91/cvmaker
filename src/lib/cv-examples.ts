@@ -72,7 +72,7 @@ export const allCVExamples: CVExample[] = [
       { heading: "Show safety and teamwork through examples", text: "Nursing is team-based, so describe your own part: escalating a deteriorating patient, leading a handover, or supervising students. Keep every example anonymous and never include details that could identify a patient." },
       { heading: "Keep mandatory training brief", text: "List current life support and the training most relevant to the role. You do not need every e-learning module on the CV; the employer will ask for full records later." },
     ],
-    guides: ["describe-your-experience", "before-you-send"],
+    guides: ["how-to-write-a-cv", "describe-your-experience", "before-you-send"],
   },
   {
     slug: "teacher", job: "Teacher", category: "Education", template: "classic",
@@ -176,7 +176,7 @@ export const allCVExamples: CVExample[] = [
       { heading: "Link to work people can see", text: "A GitHub profile, portfolio, or live project helps, but only if it is tidy and the links work. Pin your best repositories and give each a short README." },
       { heading: "Keep the layout easy to parse", text: "Many tech companies use applicant tracking systems. A single-column template with standard headings, like this one, keeps your skills readable for both software and people." },
     ],
-    guides: ["describe-your-experience", "choose-your-template"],
+    guides: ["software-engineer-resume-projects", "describe-your-experience", "choose-your-template"],
   },
   {
     slug: "customer-service", job: "Customer service", category: "Customer service", template: "modern",
@@ -220,7 +220,7 @@ export const allCVExamples: CVExample[] = [
       { heading: "Show how you handle difficult moments", text: "Include one example of calming an upset customer or fixing a recurring problem. Interviewers often ask about this, so your CV can set up the story." },
       { heading: "Name the channels and systems", text: "Phone, email, live chat, and social media support each need slightly different skills. Mention the channels you have worked on and any CRM or ticketing tools you have used." },
     ],
-    guides: ["describe-your-experience", "keep-it-focused"],
+    guides: ["customer-service-resume-skills", "describe-your-experience", "keep-it-focused"],
   },
   {
     slug: "retail-assistant", job: "Retail assistant", category: "Retail & hospitality", template: "minimal",
@@ -366,7 +366,7 @@ export const allCVExamples: CVExample[] = [
       { heading: "Show the size of your workload", text: "Volumes such as invoices per month, people supported, or events organised help a reader picture the scale of your work." },
       { heading: "Highlight the improvements you made", text: "Many administrators improve processes without being asked. A new tracker, template, or filing system is an achievement worth its own bullet point." },
     ],
-    guides: ["describe-your-experience", "keep-it-focused"],
+    guides: ["how-to-write-a-cv", "describe-your-experience", "keep-it-focused"],
   },
   {
     slug: "accountant", job: "Accountant", category: "Finance", template: "regent",
@@ -668,7 +668,7 @@ export const allCVExamples: CVExample[] = [
       { heading: "Show that you care about data quality", text: "Cleaning, reconciling, and documenting data is a large part of the job. One bullet about catching errors or defining metrics shows you can be trusted with the numbers." },
       { heading: "Link to a portfolio if you have one", text: "A short write-up of one analysis, with the question, the method, and the result, can say more than a list of skills. Keep company data confidential." },
     ],
-    guides: ["describe-your-experience", "ats-friendly-cv"],
+    guides: ["data-analyst-resume-projects", "describe-your-experience", "ats-friendly-cv"],
   },
   {
     slug: "graphic-designer", job: "Graphic designer", category: "Marketing & creative", template: "atelier",
@@ -750,7 +750,7 @@ export const allCVExamples: CVExample[] = [
       { heading: "Link to live work and code", text: "A portfolio, a GitHub profile, or a deployed project helps reviewers see your work. Make sure the links work and the best projects are easy to find." },
       { heading: "Mirror the stack in the advert", text: "If the job lists React, TypeScript, and Next.js, use those exact names where they are true for you. The resume keyword checker can show any gaps." },
     ],
-    guides: ["describe-your-experience", "ats-friendly-cv"],
+    guides: ["software-engineer-resume-projects", "describe-your-experience", "ats-friendly-cv"],
   },
   {
     slug: "teaching-assistant", job: "Teaching assistant", category: "Education", template: "swiss",

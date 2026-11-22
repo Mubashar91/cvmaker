@@ -37,7 +37,7 @@ export function TailoredCVResult({ result, stale }: { result: TailoredCV; stale:
       const name = `${fileBase(after.personal.name)} CV`;
       if (format === "pdf") downloadBlob(await generatePDF(after), `${name}.pdf`);
       else { const { generateDOCX } = await import("@/lib/docx-export"); downloadBlob(await generateDOCX(after), `${name}.docx`); }
-      trackEvent("cv_downloaded", { format, template: after.template, source: "job-match" });
+      trackEvent(format === "pdf" ? "cv_downloaded_pdf" : "cv_downloaded_word", { template: after.template, source: "job-match" });
     } catch { setError(`The ${format === "pdf" ? "PDF" : "Word document"} couldn’t be generated. Please try again.`); }
     finally { setExporting(null); }
   }

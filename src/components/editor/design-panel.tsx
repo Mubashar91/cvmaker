@@ -6,6 +6,7 @@ import { DragHandle, useDragSort } from "@/components/sortable";
 import { TemplateCard } from "@/components/template-card";
 import { matchesFilter, StyleFilters, type StyleFilter } from "@/components/template-gallery";
 import { matchesTemplateSearch } from "@/lib/template-search";
+import { trackEvent } from "@/lib/analytics";
 import { accentColors, move, moveTo, readableAccent, sectionTitle, templateById, templates, type CV, type Section } from "@/lib/model";
 
 interface DesignPanelProps {
@@ -54,7 +55,7 @@ export function DesignPanel({ cv, update, reorder, toggleSection }: DesignPanelP
       <LayoutTemplate size={16} /><span className="sr-only">Search editor templates</span>
       <input type="search" data-native-undo value={templateQuery} onChange={event => setTemplateQuery(event.target.value)} placeholder="Search by name, style, or purpose" />
     </label>
-    <div className="editor-template-grid">{shownTemplates.map(t => <TemplateCard key={t.id} template={t} selected={cv.template === t.id} onSelect={() => update("template", t.id)} />)}</div>
+    <div className="editor-template-grid">{shownTemplates.map(t => <TemplateCard key={t.id} template={t} selected={cv.template === t.id} onSelect={() => { update("template", t.id); trackEvent("template_selected", { template: t.id, source: "editor" }); }} />)}</div>
 
     <div className="layout-settings">
       <h3><Settings2 size={16} /> Section order & visibility</h3>

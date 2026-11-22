@@ -11,7 +11,16 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { faqSchema, templateCollectionSchema } from "@/lib/structured-data";
 import { FaqList } from "@/components/faq-list";
 import { RichText } from "@/components/rich-text";
-export const metadata = pageMetadata({ title: `${templates.length} Free CV Templates (UK) — Edit & Download PDF`, description: `Compare ${templates.length} free CV templates for UK jobs, from traditional to modern. Edit online, then download a PDF or an editable Word file. No sign-up.`, path: "/templates/", image: "/social/templates.png" });
+import { landingPages, landingPath } from "@/lib/landing-pages";
+export const metadata = pageMetadata({ title: `Free CV Templates UK — ${templates.length} to Download as PDF or Word`, description: `${templates.length} free CV templates for UK jobs, from traditional to modern. Edit online, then download a PDF or an editable Word file. No sign-up and no watermark.`, path: "/templates/", image: "/social/templates.png" });
+
+// Ready-made files for people who would rather edit in Word or Google Docs. Shown once each page is live.
+const editableFiles = [
+  { slug: "cv-template-word", label: "UK CV template for Word", text: "An A4 .docx with a complete UK example in it, ready to edit in Microsoft Word." },
+  { slug: "resume-template-word", label: "Resume template for Word (US)", text: "A .docx resume for US applications with a worked example; switch it to Letter size in Word." },
+  { slug: "google-docs-cv-template", label: "Google Docs CV template", text: "Open the editable file in Google Docs and change it in your browser, no Word licence needed." },
+  { slug: "harvard-cv-template", label: "Harvard-style resume template", text: "Education first, plain serif type, and one column: the format many careers offices teach." },
+].filter(file => landingPages.some(page => page.slug === file.slug));
 
 // Written for this page only: choosing by situation, and UK-template questions.
 const chooseNotes = [
@@ -21,7 +30,7 @@ const chooseNotes = [
   { heading: "Design, marketing, and digital roles", text: "Where the CV itself shows judgement, a little character helps, as long as it still reads well printed in black and white. [Creative](/templates/creative/) pairs editorial serif headings with warm accents, and [Atelier](/templates/atelier/) organises the page into numbered chapters." },
 ];
 const templateFaqs = [
-  { question: "Is there a free CV template in Word?", answer: "Yes. Any CV you make here downloads as an editable Word (.docx) file as well as a PDF, free. The Word file keeps your sections, headings, dates, accent colour, and typeface in one clean column; side panels, bands, and icons are part of the PDF design only. Send the .docx when an employer asks for Word, and the PDF otherwise." },
+  { question: "Is there a free CV template in Word?", answer: "Yes. Any CV you make here downloads as an editable Word (.docx) file as well as a PDF, free. The Word file keeps your sections, headings, dates, accent colour, and typeface in one clean column; side panels, bands, and icons are part of the PDF design only. Send the .docx when an employer asks for Word, and the PDF otherwise. If you would rather start inside Word, download the ready-made [CV template for Word](/cv-template-word/)." },
   { question: "What makes a CV template suitable for the UK?", answer: "A4 pages, a short profile at the top, work history in reverse date order, and no date of birth, marital status, or photo unless the employer asks. Every template here follows that order by default, and the editor lets you rename or hide any section that doesn't apply to you." },
   { question: "Do UK employers expect a photo on a CV?", answer: "Usually not, and leaving it out keeps the focus on your experience. The templates with a photo space are there for roles and countries where a photo is customary; filter by With photo to find them. Each of those layouts still works without one." },
   { question: "How many pages should my CV be?", answer: "Two A4 pages is the usual length for an experienced UK applicant, and one page is often enough for a first job. If you are over two pages, choose a denser layout such as [Compact](/templates/compact/) before cutting content, then remove anything older or less relevant." },
@@ -32,6 +41,10 @@ export default function Templates() {
     <section className="page-hero"><div className="container"><Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "CV templates" }]} /><h1>{templateCountWord} free CV templates for UK jobs.</h1><p>Every free CV template here is set on A4, the UK standard, with careful typography and room for your experience. Edit online and download a PDF in the design you choose, plus an editable Word copy of the same content if an employer asks for one. Every colour is yours to choose, and switching never loses your details.</p><ul className="page-hero-points"><li><Check size={16} />Free PDF and Word downloads</li><li><Check size={16} />No watermarks</li><li><Check size={16} />Any accent colour</li><li><Check size={16} />Optional photo layouts</li><li><Check size={16} />Switch without starting over</li></ul></div></section>
     <section className="section templates-catalog" aria-label="Choose a CV template"><div className="container"><TemplateGallery headingLevel={2} /><p className="catalog-privacy"><ShieldCheck size={18} />The examples use fictional details. Your CV starts blank, and your information stays on your device.</p></div></section>
     <section className="section collection-section"><div className="container"><div className="section-head"><div><h2>Start with what you need.</h2><p>Practical collections for different applications, with advice on choosing your layout.</p></div></div><TemplateCollections /></div></section>
+    {editableFiles.length > 0 && <section className="section template-writing" id="word-and-google-docs"><div className="container">
+      <div className="section-head"><div><h2>Prefer to edit in Word or Google Docs?</h2><p>The templates above are edited here and downloaded as a PDF or Word file. If you would rather type straight into a document, start from one of these free files instead. Each page includes a full worked example and tells you what to change.</p></div></div>
+      <div className="writing-grid is-pairs">{editableFiles.map(file => <article key={file.slug}><h3><Link href={landingPath(file.slug)}>{file.label}</Link></h3><p>{file.text}</p></article>)}</div>
+    </div></section>}
     <section className="section template-writing" id="choose"><div className="container">
       <div className="section-head"><div><h2>How to choose a CV template for UK applications.</h2><p>Start from your situation, not the look. The best CV template is the one that puts your strongest evidence where an employer looks first.</p></div></div>
       <div className="writing-grid is-pairs">{chooseNotes.map(note => <article key={note.heading}><h3>{note.heading}</h3><p><RichText text={note.text} /></p></article>)}</div>

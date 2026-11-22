@@ -27,7 +27,8 @@ test("guide dates agree with their sitemap and structured data", async ({ reques
   const article = scripts.find(item => item["@type"] === "Article");
   expect(article.dateModified).toBe("2026-11-12");
   expect(html).toContain('dateTime="2026-11-12"');
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/sitemap-guides.xml</loc>");
+  const sitemap = await (await request.get("/sitemap-guides.xml")).text();
   expect(sitemap).toMatch(/ai-cv-maker-vs-template-builder\/<\/loc>\s*<lastmod>2026-11-12<\/lastmod>/);
   expect(html).not.toContain("Folio does not use AI.");
   expect(html).not.toContain("it does not provide AI rewriting.");

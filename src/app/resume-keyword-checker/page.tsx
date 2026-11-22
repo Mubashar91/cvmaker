@@ -8,8 +8,8 @@ const page = tool("/resume-keyword-checker/");
 export const metadata = pageMetadata({ title: page.title, description: page.description, path: page.path, image: "/social/tools/resume-keyword-checker.png" });
 
 export default function KeywordCheckerPage() {
-  return <ToolPage path={page.path} heading="Free resume keyword checker"
-    intro="This free resume keyword matching tool compares your resume or CV with a job description and shows which keywords you already cover and which are missing. It runs entirely in your browser, so your CV and the advert are never uploaded."
+  return <ToolPage path={page.path} heading="Free CV and resume keyword checker for any job description"
+    intro="This free resume keyword checker works as an ATS keyword checker: it compares your resume or CV with a job description and shows which keywords you already cover and which are missing. It runs entirely in your browser, so your CV and the advert are never uploaded."
     points={["Results as you type", "Reads PDF and DOCX files", "No sign-up", "Nothing uploaded"]}
     featureList={["Keyword and phrase extraction from job descriptions", "Matching and missing keywords with counts", "Share of key terms found", "Reads text from PDF and DOCX files on your device", "Uses the CV open in Folio’s editor"]}
     guide={[

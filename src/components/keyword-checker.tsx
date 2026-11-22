@@ -1,5 +1,5 @@
 "use client";
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CircleAlert, FileUp, Info, LoaderCircle, LockKeyhole, RotateCcw, Sparkles, UserRound } from "lucide-react";
 import { useCV } from "./cv-context";
@@ -7,6 +7,7 @@ import { TextInput } from "./tool-fields";
 import { compareKeywords } from "@/lib/keyword-match";
 import { cvPlainText } from "@/lib/cv-review";
 import { hasContent } from "@/lib/model";
+import { trackEvent } from "@/lib/analytics";
 
 export function KeywordChecker() {
   const { cv } = useCV(); const fileInput = useRef<HTMLInputElement>(null);
@@ -15,6 +16,9 @@ export function KeywordChecker() {
   const deferredJob = useDeferredValue(job), deferredResume = useDeferredValue(resume);
   const result = useMemo(() => compareKeywords(deferredJob, deferredResume), [deferredJob, deferredResume]);
   const ready = job.trim().split(/\s+/).length >= 15 && resume.trim().length > 0;
+  // Counted once per page view, when the first comparison appears (the check runs as you type).
+  const counted = useRef(false);
+  useEffect(() => { if (ready && result.keywords.length && !counted.current) { counted.current = true; trackEvent("tool_used", { tool: "keyword-checker" }); } }, [ready, result.keywords.length]);
 
   async function readFile(file: File) {
     setBusy(true); setError(""); setNote("");

@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LockKeyhole, RotateCcw } from "lucide-react";
@@ -15,7 +16,7 @@ function Drafts({ drafts, kind }: { drafts: { label: string; text: string }[]; k
   const source = drafts.map(draft => draft.text).join("|");
   const [seen, setSeen] = useState(source);
   if (seen !== source) { setSeen(source); setEdits({}); } // New details: start from the fresh drafts.
-  function use(text: string) { setCV(current => ({ ...current, summary: text })); setStartSection("summary"); router.push("/editor/"); }
+  function use(text: string) { trackEvent("tool_used", { tool: kind === "summary" ? "summary-builder" : "objective-generator", action: "use-in-cv" }); setCV(current => ({ ...current, summary: text })); setStartSection("summary"); router.push("/editor/"); }
   return <ol className="draft-list">{drafts.map(draft => {
     const text = edits[draft.label] ?? draft.text; const count = words(text);
     return <li key={draft.label} className="draft-card"><div className="draft-head"><h3>{draft.label}</h3><span className={count > 90 ? "is-long" : undefined}>{count} words</span></div>

@@ -4,26 +4,26 @@ import { professions } from "./skills-library";
 export const tools = [
   {
     path: "/cover-letter-maker/", name: "Cover letter maker", icon: "mail",
-    title: "Cover Letter Templates UK — Free Maker & Examples",
-    description: "Free cover letter templates for UK jobs: three layouts, two full example letters, and a maker that fills in your details. Download a PDF, no sign-up.",
+    title: "Free Cover Letter Maker — UK Templates & Examples",
+    description: "A free cover letter maker for UK jobs: three templates, two full example letters, and a builder that fills in your details. Download a PDF, no sign-up.",
     summary: "Turn your details into a tailored letter, edit every line, then copy, print, or download it as a PDF.",
   },
   {
     path: "/resume-keyword-checker/", name: "Resume keyword checker", icon: "search",
-    title: "Free Resume Keyword Checker for Job Descriptions",
-    description: "A free resume keyword checker: paste a job description and see which keywords your resume covers and which are missing. Runs in your browser, no upload.",
+    title: "CV & Resume Keyword Checker for Job Descriptions",
+    description: "A free resume keyword checker and ATS keyword scan: paste a job description and see which keywords your CV covers and which are missing. No upload.",
     summary: "Compare your CV with a job description and see which keywords you cover and which are missing.",
   },
   {
     path: "/ai-cv-job-match/", name: "AI CV job match", icon: "sparkles",
-    title: "Free ATS Resume Checker — Match Your CV to a Job",
-    description: "Free ATS resume checker with no sign-up: match your CV to a job description and see the requirements you meet, what is missing, and what to fix.",
+    title: "Free AI CV Checker — Match Your CV to a Job Advert",
+    description: "A free AI CV checker with no sign-up: match your CV to a job description and see the requirements you meet, what is missing, and what to fix first.",
     summary: "Paste a job advert and get an AI report on your CV: met requirements, gaps, and honest improvements.",
   },
   {
     path: "/resume-summary-builder/", name: "Resume summary builder", icon: "wand",
-    title: "Resume Summary Templates: 12 Examples & Free Builder",
-    description: "12 resume summary templates and CV personal profile examples to copy, plus a free builder that turns your own details into three editable drafts.",
+    title: "Resume Summary Generator — Free, With 12 Examples",
+    description: "A free resume summary generator: turn your details into three editable drafts, or copy one of 12 summary templates and CV profile examples. No sign-up.",
     summary: "Combine your own details into three professional summary drafts, then add one to your CV.",
   },
   {

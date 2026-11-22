@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CircleAlert, Download, FileText, LoaderCircle, LockKeyhole, Printer, RotateCcw, Save, Sparkles, Trash2, UserRound } from "lucide-react";
@@ -52,7 +53,7 @@ export function CoverLetterMaker() {
       const response = await fetch("/api/cover-letter-draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(details), signal: request.signal });
       const data = await response.json().catch(() => null);
       if (!response.ok || typeof data?.body !== "string" || !data.body.trim() || data.body.length > 8_000) throw new Error(typeof data?.error === "string" ? data.error : "The AI draft is unavailable right now. The template letter still works.");
-      setLetter(current => ({ ...current, body: data.body.trim() }));
+      setLetter(current => ({ ...current, body: data.body.trim() })); trackEvent("ai_check_run", { feature: "cover-letter" });
       setStatus("AI draft ready. Check every fact, replace any [brackets], and edit freely — it’s your letter.");
     } catch (cause) {
       if (draftRequest.current === request) setError(request.signal.aborted ? "The AI draft timed out. Your letter is unchanged. Please try again." : cause instanceof Error && !(cause instanceof TypeError) ? cause.message : "Could not connect to the AI service. Your letter is unchanged.");
@@ -65,7 +66,7 @@ export function CoverLetterMaker() {
     setExporting(true); setError("");
     try {
       const [{ letterDocument }, { renderPDF, downloadBlob }] = await Promise.all([import("@/lib/cover-letter-pdf"), import("@/lib/pdf-engine")]);
-      downloadBlob(await renderPDF(letterDocument(letter)), letterFileName(letter, "pdf")); setStatus("Your PDF is ready. Check your browser’s downloads.");
+      downloadBlob(await renderPDF(letterDocument(letter)), letterFileName(letter, "pdf")); setStatus("Your PDF is ready. Check your browser’s downloads."); trackEvent("tool_used", { tool: "cover-letter-maker", action: "pdf" });
     } catch { setError("The PDF couldn’t be created. Please try again, or copy the text instead."); } finally { setExporting(false); }
   }
 

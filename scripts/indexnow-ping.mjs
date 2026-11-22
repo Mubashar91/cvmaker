@@ -7,11 +7,14 @@ import { readFile } from "node:fs/promises";
 
 const KEY = "4ec2061c202b078fdb60d5223e56cce9";
 
-const sitemap = await readFile("out/sitemap.xml", "utf8").catch(() => {
+const locs = xml => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, "&"));
+const index = await readFile("out/sitemap.xml", "utf8").catch(() => {
   console.error("out/sitemap.xml not found. Run `npm run build` first.");
   process.exit(1);
 });
-const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, "&"));
+// /sitemap.xml is an index of section sitemaps (sitemap-pages.xml, sitemap-tools.xml, ...).
+const sections = await Promise.all(locs(index).map(loc => readFile(`out${new URL(loc).pathname}`, "utf8")));
+const urls = sections.flatMap(locs);
 if (!urls.length) { console.error("The sitemap is empty. Set NEXT_PUBLIC_SITE_URL and rebuild."); process.exit(1); }
 const { host } = new URL(urls[0]);
 const keyLocation = `https://${host}/${KEY}.txt`;

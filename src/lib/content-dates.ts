@@ -3,7 +3,14 @@ import { scheduledPage } from "./scheduled-pages";
 // Baseline reflects the last recorded editorial release, not the current build date.
 const baseline = "2026-11-11";
 const changes: Record<string, string> = {
-  "/": "2026-11-15",
+  // 22 Nov 2026 indexing pass: new copy on these pages (see SEO-PLAN-6-MONTH.md).
+  "/": "2026-11-22",
+  "/templates/category/modern/": "2026-11-22",
+  "/templates/category/professional/": "2026-11-22",
+  "/templates/category/with-photo/": "2026-11-22",
+  "/resume-bullet-point-generator/": "2026-11-22",
+  "/resume-objective-generator/": "2026-11-22",
+  "/about/": "2026-11-22",
   "/ai-cv-job-match/": "2026-11-15",
   "/resume-keyword-checker/": "2026-11-15",
   "/tips/write-a-clear-profile/": "2026-11-15",
@@ -34,7 +41,7 @@ const changes: Record<string, string> = {
   "/templates/academic/": "2026-11-14",
   "/templates/clarity/": "2026-11-14",
   "/cv-examples/": "2026-11-14",
-  "/templates/": "2026-11-14",
+  "/templates/": "2026-11-22",
   "/templates/category/student/": "2026-11-12",
   "/tips/common-cv-mistakes/": "2026-11-12",
   "/tips/free-resume-builder-without-payment/": "2026-11-12",
@@ -42,16 +49,20 @@ const changes: Record<string, string> = {
   "/tips/improve-cv-bullet-points-with-ai/": "2026-11-12",
   "/tips/australian-resume-format/": "2026-11-12",
   "/cv-examples/teacher/": "2026-11-14",
-  "/privacy/": "2026-11-12",
+  "/privacy/": "2026-11-22",
 };
 // Every template page gained its "who should avoid", Word, page-length, and colour notes on this date.
 const templatePagesUpdated = "2026-11-15";
 const isTemplatePage = (path: string) => /^\/templates\/[a-z-]+\/$/.test(path);
+// Every CV example gained its full CV as text, "why this CV works" notes, and a job-specific FAQ.
+const examplePagesUpdated = "2026-11-22";
+const isExamplePage = (path: string) => /^\/cv-examples\/[a-z-]+\/$/.test(path);
 
 /** Last substantive change. A scheduled page is never dated before it goes live. */
 export function contentModified(path: string): string {
   const recorded = changes[path] || baseline;
-  const changed = isTemplatePage(path) && templatePagesUpdated > recorded ? templatePagesUpdated : recorded;
+  const sectionDate = isTemplatePage(path) ? templatePagesUpdated : isExamplePage(path) ? examplePagesUpdated : "";
+  const changed = sectionDate > recorded ? sectionDate : recorded;
   const published = scheduledPage(path)?.publishAt;
   return published && published > changed ? published : changed;
 }

@@ -33,7 +33,7 @@ export function HomeHero() {
     <div className="container hero-grid">
       <div className="hero-copy">
         <h1><span className="hero-kicker">Free CV maker</span> Create a professional CV <span className="hero-highlight">for free</span></h1>
-        <p className="hero-lede">Folio is a free CV builder and CV generator for UK job applications. Pick one of {templates.length} templates, including plain layouts for online application systems, fill in your details, and download a PDF in minutes. No sign-up, no subscription, no watermark.</p>
+        <p className="hero-lede">Folio is a free CV maker online: no sign-up, no subscription, and no watermark. Pick one of {templates.length} templates, including plain layouts for online application systems, fill in your details, and download your CV as a PDF or Word file in minutes. A free CV builder for UK job applications that keeps your details on your device.</p>
         <div className="hero-actions"><button className="button accent large" onClick={start}><FilePlus2 size={19} />Create a new CV<ArrowRight size={18} /></button><button className="button on-dark large" onClick={() => input.current?.click()}><FileUp size={19} />Upload my existing CV</button></div>
         <input ref={input} type="file" className="sr-only" aria-label="Upload existing CV" accept=".pdf,.docx" onChange={e => { const file = e.target.files?.[0]; if (file) { setPendingFile(file); router.push("/editor/"); } }} />
         <ul className="hero-promises"><li><Check size={16} />No sign-up</li><li><Check size={16} />Free PDF &amp; Word download</li><li><Check size={16} />No watermarks</li><li><Check size={16} />PDF &amp; DOCX import</li></ul>

@@ -306,6 +306,11 @@ details[open] > summary svg { transform: rotate(180deg); }
 .article-meta svg { color: var(--marigold); }
 .not-found { min-height: 64vh; padding-top: 40px; }
 .not-found .button { margin-top: 32px; }
+.not-found-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; margin: 44px 0 0; padding: 0; list-style: none; }
+.not-found-links a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--desk-line); border-radius: 12px; background: var(--desk-raised); transition: border-color .2s; }
+.not-found-links a:hover, .not-found-links a:focus-visible { border-color: var(--marigold); }
+.not-found-links strong { color: var(--on-desk); font-size: 17px; }
+.not-found-links span { color: var(--on-desk-muted); font-size: 15px; line-height: 1.45; }
 
 /* Reading */
 .guide-layout { display: grid; grid-template-columns: 220px minmax(0, 720px); justify-content: center; gap: 72px; align-items: start; }

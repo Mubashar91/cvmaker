@@ -3,10 +3,10 @@ import { BLOG_SOURCES_CHECKED, guideSources as sources } from "./guide-sources";
 
 export const freeToolGuides: Guide[] = [
   {
-    slug: "free-cv-maker-without-signup", title: "How to make a CV for free without signing up", published: "2026-11-09",
+    slug: "free-cv-maker-without-signup", title: "How to make, save, and edit a CV without an account", published: "2026-11-09",
     sourcesChecked: BLOG_SOURCES_CHECKED, sources: [sources.storage, sources.ukCV],
-    seoTitle: "Free CV Maker Without Signup: Create & Save Your CV",
-    description: "Create a CV without registration, keep an editable copy, and download a free PDF. A practical walkthrough of templates, local drafts, and final checks.",
+    seoTitle: "How to Save and Edit a CV Without an Account",
+    description: "Make a CV without registering, keep an editable copy, and update it later on any device. A walkthrough of browser drafts, portable backups, and final PDFs.",
     category: "Free CV tools",
     intro: "You have finished typing your CV, closed the tab, and now need to change a date. Without an account, the question is where you saved the editable version. Here is a complete workflow for creating, keeping, and updating a CV without registering.",
     quickAnswer: "Use the editor without registration, add your own details, and download the PDF. Before closing the tab, save a browser draft or download a portable JSON draft. The PDF is ready to send; the JSON draft preserves the Folio data for later editing.",

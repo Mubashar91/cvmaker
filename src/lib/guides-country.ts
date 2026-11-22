@@ -5,7 +5,7 @@ import { entry } from "./sample-cv";
 export const countryGuides: Guide[] = [
   {
     slug: "resume-vs-cv", title: "Resume vs CV: what is the difference?", published: "2026-11-09",
-    seoTitle: "Resume vs CV: What Is the Difference?",
+    seoTitle: "Resume vs CV: What's the Difference? UK, US & More",
     description: "Resume or CV? Learn what each word means in the US, UK, Canada, and Australia, how long each should be, and which document an employer expects.",
     category: "Applying by country",
     intro: "Resume and CV can mean the same document or two very different ones, depending on where you apply. The difference matters less than you might fear: once you know which document an employer expects, the rules for writing a good one are much the same.",
@@ -121,7 +121,7 @@ export const countryGuides: Guide[] = [
     takeaway: "Keep a UK CV to two A4 pages, lead with a personal statement written for the job, and leave out personal details the employer does not need.",
   },
   {
-    slug: "us-resume-format", title: "How to write an American resume", published: "2026-11-09",
+    slug: "us-resume-format", relatedSlugs: ["us-first-job-resume"], title: "How to write an American resume", published: "2026-11-09",
     seoTitle: "US Resume Format: How to Write an American Resume",
     description: "How to write a resume for US jobs: the American format and a free template, length, what to leave out, and tips for students and international applicants.",
     category: "Applying by country",
@@ -195,7 +195,7 @@ export const countryGuides: Guide[] = [
     takeaway: "Keep an American resume to one or two pages, lead each bullet with an action and a result, and leave out personal details such as a photo or date of birth.",
   },
   {
-    slug: "canadian-resume-format", title: "How to write a Canadian resume", published: "2026-11-09",
+    slug: "canadian-resume-format", relatedSlugs: ["canadian-newcomer-resume"], title: "How to write a Canadian resume", published: "2026-11-09",
     seoTitle: "Canadian CV & Resume Format (2026) + Free Template",
     description: "The Canadian CV and resume format for 2026: what employers expect, length, what to leave out, bilingual skills, advice for newcomers, and a free template.",
     category: "Applying by country",
@@ -248,7 +248,7 @@ export const countryGuides: Guide[] = [
   },
   {
     slug: "australian-resume-format", relatedSlugs: ["australian-student-resume"], title: "How to create an Australian resume", published: "2026-11-09",
-    seoTitle: "Australian Resume Format & Writing Guide",
+    seoTitle: "Australian Resume Format: Free Template & Guide",
     description: "Write a resume for Australian jobs: the standard format, a free template, length, referees, work rights, selection criteria, licences, and student tips.",
     category: "Applying by country",
     intro: "Australian resumes tend to be a little longer and more detailed than American ones. Two to three pages is common, referees often appear at the end, and employers appreciate a clear statement of your work rights. The essentials are the same everywhere: relevant experience, clear results, and a layout that is easy to scan.",

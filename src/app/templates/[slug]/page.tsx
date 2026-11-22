@@ -35,8 +35,12 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
   const content = templateContent[template.id]; const fit = templateFit[template.id]; const notes = templateNotes[template.id];
   const relatedCollections = templateCollections.filter(collection => collection.templates.includes(template.id));
   const examplesHere = cvExamples.filter(example => example.template === template.id);
-  const similarity = (other: typeof templates[number]) => Number(other.style === template.style) * 4 + Number(other.columns === template.columns) * 2 + Number(other.photo === template.photo);
-  const other = templates.filter(item => item.id !== template.id).sort((a, b) => similarity(b) - similarity(a)).slice(0, 3);
+  // The three templates of the same style that follow this one in the list, wrapping round. Every
+  // template is then linked from exactly three others in its style; scoring columns and photo as
+  // well left some designs (Gazette, Tide, Portrait) with no links from other template pages.
+  const position = templates.findIndex(item => item.id === template.id);
+  const after = (other: typeof templates[number]) => (templates.indexOf(other) - position + templates.length) % templates.length;
+  const other = templates.filter(item => item.id !== template.id).sort((a, b) => Number(b.style === template.style) - Number(a.style === template.style) || after(a) - after(b)).slice(0, 3);
 
   return <><Header /><main id="main-content">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "CV templates", path: "/templates/" }, { name: `${template.name} CV template`, path: `/templates/${slug}/` }])} />

@@ -10,8 +10,8 @@ const page = tool("/cover-letter-maker/");
 export const metadata = pageMetadata({ title: page.title, description: page.description, path: page.path, image: "/social/tools/cover-letter-maker.png" });
 
 export default function CoverLetterMakerPage() {
-  return <ToolPage path={page.path} heading="Free cover letter templates and maker"
-    intro="Create a cover letter online for free. Add your details and the job, choose a professional layout, and get an editable letter written from predefined templates. Copy it, print it, or download it as a PDF. No sign-up."
+  return <ToolPage path={page.path} heading="Free cover letter maker, with UK templates"
+    intro="A free cover letter maker: create a cover letter online in minutes. Add your details and the job, choose a professional layout, and get an editable letter written from predefined templates. Copy it, print it, or download it as a PDF. No sign-up."
     points={["No sign-up or watermark", "PDF, print, or copy", "A4 or US Letter", "Runs on your device"]}
     featureList={["Letter templates for experienced candidates, graduates, and career changers", "Optional AI draft written only from your own details", "Classic, Modern, and Minimal layouts", "Live preview", "Edit every line", "Copy to clipboard", "Print", "PDF download in A4 or US Letter", "Optional save in this browser", "Reuse contact details from your CV"]}
     guide={[
@@ -53,7 +53,7 @@ export default function CoverLetterMakerPage() {
       { question: "Does the cover letter maker use AI?", answer: "Only if you ask it to. The default letter comes from predefined paragraph templates in your browser, with nothing sent anywhere. Choosing Draft with AI sends the job and story details you typed (not your name or contact details) to OpenAI and writes the body only from what you provided — it is told never to invent experience. Review and edit every line before sending." },
       { question: "Can I download my cover letter as a PDF or Word file?", answer: "You can download a PDF with selectable text in A4 or US Letter size, print it, or copy the text into Word, an email, or an online application form." },
       { question: "Is my cover letter saved or uploaded?", answer: "Nothing is uploaded. The letter stays in this tab unless you choose “Save in this browser”, which keeps a copy on this device only. You can delete it at any time." },
-      { question: "Can I write a cover letter for my first job?", answer: "Yes. Choose the “Student or graduate” template: it frames your studies, projects, and part-time work as the start of your career. Our guide explains [how to write a cover letter with no experience](/tips/how-to-write-a-cover-letter/#no-experience)." },
+      { question: "Can I write a cover letter for my first job?", answer: "Yes. Choose the “Student or graduate” template: it frames your studies, projects, and part-time work as the start of your career. Our guide explains [how to write a cover letter with no experience](/tips/cover-letter-with-no-experience/), with full example letters." },
       { question: "Which sign-off should I use?", answer: "“Kind regards” is accepted almost everywhere. In British English, “Yours sincerely” follows a named greeting and “Yours faithfully” follows “Dear Sir or Madam”. In the US and Canada, “Sincerely” is standard." },
       { question: "Can I use the same details as my CV?", answer: "Yes. If you have a CV open in [Folio’s editor](/editor/) in this tab, choose “Use details from my CV” to copy your name, contact details, and skills into the letter." },
     ]}

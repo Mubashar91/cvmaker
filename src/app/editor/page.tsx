@@ -140,7 +140,7 @@ export default function Editor() {
       if (format === "pdf") downloadBlob(await generatePDF(cv), `${fileBase(cv)} CV.pdf`);
       else { const { generateDOCX } = await import("@/lib/docx-export"); downloadBlob(await generateDOCX(cv), `${fileBase(cv)} CV.docx`); }
       setMessage(format === "pdf" ? "Your PDF is ready. Check your browser’s downloads." : "Your Word document is ready. It uses a simple, editable layout; the template design is in the PDF.");
-      trackEvent("cv_downloaded", { format, template: cv.template });
+      trackEvent(format === "pdf" ? "cv_downloaded_pdf" : "cv_downloaded_word", { template: cv.template });
     } catch { setError(`Your ${format === "pdf" ? "PDF" : "Word document"} couldn’t be generated. Please try again. Your details are still in the editor.`); }
     finally { setExporting(null); }
   }

@@ -38,6 +38,24 @@ Shipped together on 15 Nov (see `content-dates.ts` for the pages whose dates cha
 - Ten blog posts are scheduled under `/tips/` from 21 Nov to 23 Dec 2026 (`scheduled-pages.ts`, content in `guides-scheduled*.ts`). `/tips/how-to-write-a-cv/` is the UK pillar and `/tips/how-to-write-a-resume/` the US pillar.
 - Unknown subdomains return 410 through `api/gone.mjs` and a host rule in `vercel.json`. **Owner action:** add `*.freecvmaker.online` as a domain on the Vercel project, or the rule never runs.
 
+### Indexing pass, 22 November 2026
+
+Search Console (7–19 Nov) showed 119 URLs as "Discovered – currently not indexed" and 54 queries, all with 0 clicks, led by "free cv maker no sign up". Shipped together on 22 Nov:
+
+- **Sitemap index.** `/sitemap.xml` is now an index of `sitemap-pages.xml` (8), `sitemap-tools.xml` (8), `sitemap-templates.xml` (51), `sitemap-examples.xml` (17), and `sitemap-guides.xml` (41): 125 indexable URLs, built from `src/lib/sitemap-sections.ts`. In Search Console, open each section sitemap to filter the Page Indexing report by section. robots.txt adds an explicit `Mediapartners-Google` group.
+- **Internal links.** Every indexable page is within two clicks of the homepage and has at least three internal links. Template pages link the next three templates of the same style, so every design gets three. `/templates/` links the four Word/Google Docs pages; the footer links `/cv-template-word/`.
+- **Thin pages fixed, not noindexed.** Modern, Professional, and With-a-photo collections gained "which template" notes and FAQs (unique words: about 180–210 → 615–816). All 16 CV examples now show the full CV as text, four "why this CV works" notes, and a job FAQ (`src/lib/cv-example-notes.ts`). The bullet and objective generators gained numbered steps, a worked input → output example, mistakes, and six FAQs.
+- **Keyword ownership changes.** Homepage: "free CV maker" + "no sign-up" + "online" (title `Free CV Maker — Build & Download a CV Online, No Sign-Up`). `/ai-cv-job-match/`: "AI CV checker" (was "ATS resume checker" from 15 Nov; ATS stays in the intro). `/resume-keyword-checker/`: "CV/resume keyword checker for job descriptions". `/resume-summary-builder/`: "resume summary generator". `/cover-letter-maker/`: "free cover letter maker". `/tips/free-cv-maker-without-signup/` retitled to saving and editing without an account, because it competed with the homepage. `/tips/free-ai-resume-checker/` retitled to what an AI checker can and can't tell you.
+- **Trust and measurement.** About explains why Folio is free and how AI is used. The 404 page links the editor, templates, examples, tools, and guides. Analytics events (Vercel, no CV content): `template_selected`, `cv_downloaded_pdf`, `cv_downloaded_word`, `tool_used`, `ai_check_run`. Weekly GSC log: `npm run seo:gsc-log -- Pages.csv Queries.csv` writes `seo-data/`.
+
+Decisions on the external page-by-page review (22 Nov):
+- **Single template pages stay indexed.** The review suggested noindexing them if under 300 words. The build shows 1,000+ words each, 860–1,180 unique, and 3–5% overlap with any other page.
+- **`/resume-skills/` is not split yet.** 17 of its 22 jobs link to a CV example that already has a "Skills for a [job] CV" section, which owns that query. A per-job split adds 22 URLs while 119 wait to be crawled; revisit once indexing recovers.
+- **Already covered:** care assistant and warehouse examples exist; the UAE guide (26 Nov), CV references (25 Nov), and Pakistan format (23 Nov) are scheduled; "CV template with photo" has its own collection URL.
+- **Queued, not started:** new job examples, cover letter examples by situation, school leaver / graduate / one-page collections, employment-gap and rejected-CV guides, resignation letter tool. Add them only after the month-two indexing review (week 8) shows the existing pages being indexed.
+
+**Owner actions:** resubmit `sitemap.xml` in Search Console; request indexing for the top 20 URLs (list in the 22 Nov report), a few a day; export Performance weekly and run `npm run seo:gsc-log`.
+
 ### Codebase check, 12 November 2026
 
 These facts came from the repository and the live site. They adjust parts of the plan below.

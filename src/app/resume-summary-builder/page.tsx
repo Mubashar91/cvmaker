@@ -13,8 +13,8 @@ const page = tool("/resume-summary-builder/");
 export const metadata = pageMetadata({ title: page.title, description: page.description, path: page.path, image: "/social/tools/resume-summary-builder.png" });
 
 export default function SummaryBuilderPage() {
-  return <ToolPage path={page.path} heading="Resume summary templates and a free builder"
-    intro="Enter a few details about your experience and get three professional summary drafts built from your own words. Edit the one you like, copy it, or add it straight to your CV."
+  return <ToolPage path={page.path} heading="Free resume summary generator and 12 templates"
+    intro="This free resume summary generator turns a few details about your experience into three professional summary drafts, built from your own words. Edit the one you like, copy it, or add it straight to your CV."
     points={["Three editable drafts", "No AI or sign-up", "Adds to your CV in one click", "Works for any job"]}
     featureList={["Summary drafts for experienced candidates, graduates, and career changers", "Three sentence structures", "Editable drafts with word counts", "Copy to clipboard", "Add to the CV in Folio’s editor"]}
     guide={[
@@ -28,7 +28,7 @@ export default function SummaryBuilderPage() {
         "Evidence: one result you can explain in an interview.",
         "What you want next: the kind of role you are applying for.",
       ] },
-      { id: "summary-examples", heading: "Resume summary examples", paragraphs: ["Fictional examples for three career stages. Replace every detail with your own."], example: { label: "Illustrative examples", text: "Experienced: Customer service advisor with 5 years of experience in retail banking. Skilled in complaint handling and coaching new starters, and known for being calm under pressure. Reduced repeat complaints by 20% in a year. Now looking for a team leader role.\n\nGraduate: Business Management graduate with practical experience from a summer internship and part-time retail work. Developing strengths in social media and market research. Looking for a graduate marketing role to build on these skills.\n\nCareer change: Primary school teacher moving into learning design, bringing 8 years of experience. Transferable strengths include planning lessons, explaining complex ideas, and giving feedback. Recent preparation includes an instructional design course." } },
+      { id: "summary-examples", heading: "Resume summary examples", paragraphs: ["Fictional examples for three career stages. Replace every detail with your own. Students and freshers will find more in the [resume summary examples for students](/tips/resume-summary-examples-for-students/)."], example: { label: "Illustrative examples", text: "Experienced: Customer service advisor with 5 years of experience in retail banking. Skilled in complaint handling and coaching new starters, and known for being calm under pressure. Reduced repeat complaints by 20% in a year. Now looking for a team leader role.\n\nGraduate: Business Management graduate with practical experience from a summer internship and part-time retail work. Developing strengths in social media and market research. Looking for a graduate marketing role to build on these skills.\n\nCareer change: Primary school teacher moving into learning design, bringing 8 years of experience. Transferable strengths include planning lessons, explaining complex ideas, and giving feedback. Recent preparation includes an instructional design course." } },
       { id: "summary-tips", heading: "Tips for a stronger summary", paragraphs: ["Use the drafts as a starting point, then make them sound like you."], bullets: [
         "Cut words such as “hardworking” and “passionate” unless an example backs them up.",
         "Leave out “I” and “my” at the start of sentences, and avoid writing about yourself in the third person.",

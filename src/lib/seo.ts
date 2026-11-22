@@ -9,7 +9,7 @@ const dateLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "lon
 /** "9 November 2026" for an ISO date. */
 export function formatDate(iso: string): string { return dateLabel.format(new Date(`${iso}T00:00:00Z`)); }
 export const CONTENT_UPDATED_LABEL = formatDate(CONTENT_UPDATED);
-export const DEFAULT_DESCRIPTION = `A free CV maker and CV builder for UK jobs: ${templates.length} templates, PDF or Word import, and a free PDF download. No sign-up, payment, or watermark.`;
+export const DEFAULT_DESCRIPTION = `Free CV maker online: choose from ${templates.length} templates, fill in your details, and download your CV as a PDF or Word file. No sign-up, no payment, no watermark.`;
 
 function configuredOrigin(): string | undefined {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();

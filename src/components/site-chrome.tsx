@@ -5,6 +5,7 @@ import { templates } from "@/lib/model";
 import { collectionPath, templateCollections } from "@/lib/template-collections";
 import { informationPages, siteOperator } from "@/lib/site-info";
 import { noExperiencePage, studentPage, toolsHub } from "@/lib/tools";
+import { isVisible } from "@/lib/scheduled-pages";
 export { Logo } from "./logo";
 export { Header } from "./header";
 
@@ -36,7 +37,8 @@ const footerColumns = [
     { href: "/tips/how-to-write-a-cover-letter/", label: "Writing a cover letter" },
     { href: "/tips/internship-cv/", label: "Internship CV" },
   ], more: { href: "/tips/", label: "All CV guides" } },
-  { heading: "Templates", links: templateCollections.map(collection => ({ href: collectionPath(collection.slug), label: collection.name === "With a photo" ? "CVs with a photo" : `${collection.name} CVs` })),
+  { heading: "Templates", links: [...templateCollections.map(collection => ({ href: collectionPath(collection.slug), label: collection.name === "With a photo" ? "CVs with a photo" : `${collection.name} CVs` })),
+    ...(isVisible("/cv-template-word/") ? [{ href: "/cv-template-word/", label: "CV template for Word" }] : [])],
     more: { href: "/templates/", label: `All ${templates.length} templates` } },
 ];
 

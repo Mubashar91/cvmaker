@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, LoaderCircle, Sparkles, X } from "lucide-react";
@@ -24,7 +25,7 @@ export function AIBullets({ description, title, onApply }: { description: string
       const response = await fetch("/api/improve-bullets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ description, title }), signal: request.signal });
       const data = await response.json().catch(() => null);
       if (!response.ok || typeof data?.description !== "string" || !data.description.trim() || data.description.length > 4_000) throw new Error(typeof data?.error === "string" ? data.error : "AI bullet improvement is unavailable right now. Please try again later.");
-      setSuggestion({ text: data.description.trim(), original: description });
+      setSuggestion({ text: data.description.trim(), original: description }); trackEvent("ai_check_run", { feature: "bullets" });
       requestAnimationFrame(() => suggestionRef.current?.focus());
     } catch (cause) {
       if (controller.current === request) setError(request.signal.aborted ? "The request timed out. Please try again. Your original points are safe." : cause instanceof Error && !(cause instanceof TypeError) ? cause.message : "Could not connect to AI. Please try again.");

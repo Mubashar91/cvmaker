@@ -80,7 +80,7 @@ export function JobMatch() {
       const data = await response.json().catch(() => null);
       const parsed = response.ok ? parseReport(data) : null;
       if (!parsed) throw new Error(typeof (data as { error?: string } | null)?.error === "string" ? (data as { error: string }).error : "The AI job match is unavailable right now. Please try again later.");
-      setReport(parsed);
+      setReport(parsed); trackEvent("ai_check_run", { feature: "job-match" });
       setCheckedTexts({ cv: resume.trim(), job: job.trim() });
     } catch (cause) {
       if (controller.current === request) setError(request.signal.aborted ? "The request timed out. Please try again." : cause instanceof Error && !(cause instanceof TypeError) ? cause.message : "Could not connect to the AI service. Please try again.");

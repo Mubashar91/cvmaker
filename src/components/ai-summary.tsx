@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, LoaderCircle, Wand2, X } from "lucide-react";
@@ -24,7 +25,7 @@ export function AISummary({ summary, headline, onApply }: { summary: string; hea
       const response = await fetch("/api/improve-summary", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ summary, headline }), signal: request.signal });
       const data = await response.json().catch(() => null);
       if (!response.ok || typeof data?.summary !== "string" || !data.summary.trim() || data.summary.length > 3_000) throw new Error(typeof data?.error === "string" ? data.error : "AI summary improvement is unavailable right now. Please try again later.");
-      setSuggestion({ text: data.summary.trim(), original: summary });
+      setSuggestion({ text: data.summary.trim(), original: summary }); trackEvent("ai_check_run", { feature: "summary" });
       requestAnimationFrame(() => suggestionRef.current?.focus());
     } catch (cause) {
       if (controller.current === request) setError(request.signal.aborted ? "The request timed out. Please try again. Your original summary is safe." : cause instanceof Error && !(cause instanceof TypeError) ? cause.message : "Could not connect to AI. Please try again.");

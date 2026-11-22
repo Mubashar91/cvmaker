@@ -14,10 +14,10 @@ import { tips } from "@/lib/tips";
 import { studentPage, toolCardLabel, tools } from "@/lib/tools";
 
 // Server-rendered: only the hero and the template gallery need JavaScript.
-const homeGuides = ["your-first-cv", "ats-friendly-cv", "how-to-write-a-cover-letter", "resume-vs-cv"];
+const homeGuides = ["how-to-write-a-cv", "your-first-cv", "ats-friendly-cv", "how-to-write-a-cover-letter", "resume-vs-cv"];
 
 export function HomePage() {
-  const guides = homeGuides.map(slug => tips.find(tip => tip.slug === slug)!);
+  const guides = homeGuides.flatMap(slug => tips.filter(tip => tip.slug === slug));
   return <><Header /><main id="main-content">
     <HomeHero />
 

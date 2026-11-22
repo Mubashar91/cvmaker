@@ -15,7 +15,7 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { cvExamplesCollectionSchema } from "@/lib/structured-data";
 
 // cvExamples holds only published examples, so the count and cards grow as scheduled jobs go live.
-const DESCRIPTION = `UK CV examples for ${cvExamples.length} jobs, plus full British CV examples for a career change, a career break, and a manager. Edit any of them free.`;
+const DESCRIPTION = `UK CV examples for ${cvExamples.length} jobs, plus full British CV examples for a career change, a career break, and a manager. Edit any of them free, then download a PDF.`;
 export const metadata = pageMetadata({ title: `CV Examples UK — ${cvExamples.length} Free British CV Examples by Job`, description: DESCRIPTION, path: "/cv-examples/", image: "/social/cv-examples.png" });
 
 export default function CVExamples() {
