@@ -3,14 +3,14 @@
   "rewrites": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": ".+\.freecvmaker\.online" }],
-      "missing": [{ "type": "host", "value": "www\.freecvmaker\.online" }],
+      "has": [{ "type": "host", "value": ".+\\.freecvmaker\\.online" }],
+      "missing": [{ "type": "host", "value": "www\\.freecvmaker\\.online" }],
       "destination": "/api/gone"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)\.txt",
+      "source": "/(.*)\\.txt",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
@@ -19,8 +19,8 @@
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": ".+\.freecvmaker\.online" }],
-      "missing": [{ "type": "host", "value": "www\.freecvmaker\.online" }],
+      "has": [{ "type": "host", "value": ".+\\.freecvmaker\\.online" }],
+      "missing": [{ "type": "host", "value": "www\\.freecvmaker\\.online" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
