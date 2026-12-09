@@ -31,7 +31,8 @@ export function pageMetadata({ title, description, path, image = "/social/folio.
 }): Metadata {
   const canonical = absoluteUrl(path);
   const socialImage = absoluteUrl(image);
-  const pageTitle = `${title} | ${SITE_NAME}`;
+  // Keep titles within ~60 characters so Google doesn't truncate them: drop the brand suffix when it would overflow.
+  const pageTitle = `${title} | ${SITE_NAME}`.length <= 60 ? `${title} | ${SITE_NAME}` : title;
   return {
     title: { absolute: pageTitle }, description,
     alternates: canonical ? { canonical } : undefined,

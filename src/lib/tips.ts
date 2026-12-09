@@ -181,7 +181,7 @@ const coreGuides: Guide[] = [
         "If you are uploading to a portal, a plain layout such as Clarity or Linear is a cautious choice. If you are emailing a CV directly to a person or bringing it to an interview, a more designed template can work well. No template can guarantee how a particular system will handle the file.",
       ] },
       { id: "photo-or-not", heading: "Decide whether to include a photo", paragraphs: [
-        "Expectations about photos vary by country and industry. CVs in the UK, Ireland, the United States, and Canada usually leave the photo out, partly to reduce the risk of bias in hiring. In parts of continental Europe, the Middle East, and Asia, a professional photo is more common.",
+        "Expectations about photos vary by country and industry. CVs in the UK, Ireland, the United States, and Canada usually leave the photo out, partly to reduce the risk of bias in hiring. In parts of continental Europe, the Middle East, and Asia, a professional photo is more common: see the [UAE CV format](/uae-cv-format/) for a Gulf example.",
         "If you are unsure, follow the job advert, the employer's guidance, or what is usual where the job is based. In Folio's photo templates the photo is optional, so you can preview the layout both ways before deciding.",
       ] },
       { id: "preview-real-content", heading: "Use your actual information to decide", paragraphs: [
@@ -227,7 +227,7 @@ const coreGuides: Guide[] = [
       ], example: "Instead of a long list of repeated collaboration statements, describe one specific piece of work you completed with another team and explain your own contribution." },
       { id: "what-to-cut-first", heading: "Know what to cut first", paragraphs: [
         "When a CV feels too long, start with the details that add the least evidence: duties anyone in the role would have, very old positions, school grades once you have a degree, and generic skills such as word processing or teamwork listed without any context.",
-        "You can also remove the line \"References available on request\" and personal details the employer does not need. If the content is right but the page still feels crowded, try a denser layout such as Compact before reducing the text size.",
+        "You can also remove the line \"References available on request\" ([how CV references work](/tips/cv-references/)) and personal details the employer does not need. If the content is right but the page still feels crowded, try a denser layout such as Compact before reducing the text size.",
       ] },
       { id: "review-the-page", heading: "Review the document as a reader", paragraphs: [
         "Step back from the form and read the PDF preview. Notice where your attention goes first, whether headings are clear, and whether any paragraph feels much denser than the rest.",

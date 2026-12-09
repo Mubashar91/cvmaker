@@ -170,7 +170,7 @@ export const careerBlogGuides: Guide[] = [
       ] },
       { id: "support-the-profile", heading: "Answer a supporting statement separately when requested", sourceUrls: [sources.supportingStatement.url], paragraphs: [
         "Manchester's job-application guidance says to address a person specification and provide examples in a requested supporting statement; an uploaded CV is not a replacement. Use the short CV profile to orient the reader, then answer the school's criteria in the required form and length. Teacher-training admissions statements are another distinct application task.",
-        "Start from the [teacher CV example](/cv-examples/teacher/) and review the employer's format instructions before exporting. If a separate letter is needed, use the [cover letter guide](/tips/how-to-write-a-cover-letter/) to connect your evidence to the post without repeating every CV entry.",
+        "For profiles written for other jobs and career stages, compare these [CV personal statement examples](/personal-statement-examples/). Start from the [teacher CV example](/cv-examples/teacher/) and review the employer's format instructions before exporting. If a separate letter is needed, use the [cover letter guide](/tips/how-to-write-a-cover-letter/) to connect your evidence to the post without repeating every CV entry.",
       ] },
     ],
     faqs: [

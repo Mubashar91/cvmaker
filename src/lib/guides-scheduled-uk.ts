@@ -28,7 +28,7 @@ export const scheduledUkGuides: Guide[] = [
       ] },
       { id: "contact-and-statement", heading: "Step 3: write the header and personal statement", paragraphs: [
         "The header is your name, phone number, email address, and town or city. Add a LinkedIn or portfolio link if it is up to date. Leave out your date of birth, a photo, marital status, and your full address.",
-        "The personal statement is three to five lines under the header: what you are, your strongest evidence, and what you are looking for. Write a rough version now and rewrite it at the end, when you know what the rest of the page proves. See [how to write a CV personal statement](/tips/write-a-clear-profile/), the [CV summary examples](/tips/cv-summary-examples/), and the [personal statement word count guide](/tips/personal-statement-word-count/) for length.",
+        "The personal statement is three to five lines under the header: what you are, your strongest evidence, and what you are looking for. Write a rough version now and rewrite it at the end, when you know what the rest of the page proves. See [how to write a CV personal statement](/tips/write-a-clear-profile/), the [CV summary examples](/tips/cv-summary-examples/), [18 personal statement examples by job](/personal-statement-examples/), and the [personal statement word count guide](/tips/personal-statement-word-count/) for length.",
       ] },
       { id: "experience-and-education", heading: "Step 4: write work experience and education", paragraphs: [
         "For each job give the title, employer, location, and dates, then three to six bullet points for recent roles and one or two for older ones. Start each point with a verb and finish with the scale or the result: “Processed around 120 supplier invoices a month in Xero” says more than “Responsible for invoices”. The guide to [describing work experience](/tips/describe-your-experience/) has more patterns.",
@@ -62,7 +62,7 @@ export const scheduledUkGuides: Guide[] = [
   },
   {
     ...scheduledGuideMeta("cv-references"), title: "CV references", category: "Applications & ATS",
-    relatedSlugs: ["how-to-write-a-cv", "before-you-send", "uk-cv-format"],
+    relatedSlugs: ["hobbies-and-interests-on-a-cv", "how-to-write-a-cv", "before-you-send"],
     image: { kind: "template", id: "professional", alt: "Professional CV template with a formal single-column layout, where a referees section can be added at the end if an employer asks", caption: "Professional template, fictional sample content." },
     tool: { href: "/editor/", label: "Add a referees section in the builder", text: "If an employer asks for referees on the CV, rename the additional section to Referees in the free CV builder and add them there." },
     intro: "CV references are the people an employer contacts to confirm what you have told them, usually a current or former manager. On most UK applications you no longer list them on the CV itself: employers ask for work references after an interview or with a job offer. This guide explains when to include them, who to ask, and how to set referees out, with examples you can copy.",
@@ -118,7 +118,7 @@ export const scheduledUkGuides: Guide[] = [
   },
   {
     ...scheduledGuideMeta("hobbies-and-interests-on-a-cv"), title: "Hobbies and interests on a CV", category: "Writing your CV",
-    relatedSlugs: ["how-to-write-a-cv", "your-first-cv", "cv-structure"],
+    relatedSlugs: ["cv-references", "how-to-write-a-cv", "your-first-cv"],
     image: { kind: "template", id: "student", alt: "Student CV template with clear section bands, where an interests section sits at the end of the page", caption: "Student template, fictional sample content." },
     tool: { href: "/cv-maker-for-students/", label: "Open the student CV maker", text: "Start with an education-first layout and rename the additional section to Interests. Free, with no sign-up." },
     intro: "Hobbies and interests on a CV are optional, and that is exactly why they are worth thinking about: a good interests section adds evidence the rest of the page cannot, and a weak one wastes two lines. This guide shows when to include the section, how to write it so it says something, and hobbies and interests CV examples for students, graduates, and experienced applicants.",
