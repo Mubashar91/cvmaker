@@ -11,6 +11,7 @@ import { NewCVButton } from "./start-cv-button";
 import { accentColors, newTemplates, templateCountWord, templates } from "@/lib/model";
 import { faqs } from "@/lib/faqs";
 import { tips } from "@/lib/tips";
+import { examplePath, popularExamples } from "@/lib/cv-examples";
 import { studentPage, toolCardLabel, tools } from "@/lib/tools";
 
 // Server-rendered: only the hero and the template gallery need JavaScript.
@@ -58,6 +59,11 @@ export function HomePage() {
       <ul className="tool-grid">{tools.map(item => <li key={item.path}><Link href={item.path} className="tool-card"><span className="tool-card-icon"><ToolIcon name={item.icon} size={21} /></span><h3>{item.name}</h3><p>{item.summary}</p><span className="tool-card-link">Open the {toolCardLabel(item.name)} <ArrowRight size={15} /></span></Link></li>)}
         <li><Link href="/cv-examples/" className="tool-card"><span className="tool-card-icon"><FileText size={21} aria-hidden="true" /></span><h3>CV examples by job</h3><p>Complete, fictional example CVs with profiles, bullet points, and skills you can adapt and edit for free.</p><span className="tool-card-link">Browse CV examples <ArrowRight size={15} /></span></Link></li>
       </ul>
+    </div></section>
+
+    <section className="section collection-section" aria-labelledby="popular-examples-heading"><div className="container">
+      <div className="section-head"><div><h2 id="popular-examples-heading">Popular CV examples.<br /><span className="editorial-type">Written out in full, by job.</span></h2><p>Each one is a complete, fictional CV with a profile, experience, and skills. Read it, then open it in the editor and make it yours.</p></div><Link href="/cv-examples/" className="text-link">See every CV example <ArrowUpRight size={16} /></Link></div>
+      <div className="related-collection-links">{popularExamples(8).map(example => <Link key={example.slug} href={examplePath(example.slug)} className="button outline">{example.job} CV example<ArrowUpRight size={15} /></Link>)}</div>
     </div></section>
 
     <AdSlot placement="home" />

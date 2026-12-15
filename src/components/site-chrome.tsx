@@ -6,6 +6,7 @@ import { collectionPath, templateCollections } from "@/lib/template-collections"
 import { informationPages, siteOperator } from "@/lib/site-info";
 import { noExperiencePage, studentPage, toolsHub } from "@/lib/tools";
 import { isVisible } from "@/lib/scheduled-pages";
+import { examplePath, popularExamples } from "@/lib/cv-examples";
 export { Logo } from "./logo";
 export { Header } from "./header";
 
@@ -40,6 +41,8 @@ const footerColumns = [
   { heading: "Templates", links: [...templateCollections.map(collection => ({ href: collectionPath(collection.slug), label: collection.name === "With a photo" ? "CVs with a photo" : `${collection.name} CVs` })),
     ...(isVisible("/cv-template-word/") ? [{ href: "/cv-template-word/", label: "CV template for Word" }] : [])],
     more: { href: "/templates/", label: `All ${templates.length} templates` } },
+  { heading: "CV examples", links: popularExamples(7).map(example => ({ href: examplePath(example.slug), label: `${example.job} CV` })),
+    more: { href: "/cv-examples/", label: "All CV examples" } },
 ];
 
 export function Footer() {

@@ -56,6 +56,26 @@ Decisions on the external page-by-page review (22 Nov):
 
 **Owner actions:** resubmit `sitemap.xml` in Search Console; request indexing for the top 20 URLs (list in the 22 Nov report), a few a day; export Performance weekly and run `npm run seo:gsc-log`.
 
+### Indexing review, 15 December 2026
+
+Search Console showed only 3 pages indexed after a month, with about 2,000 impressions. An external brief blamed a new domain, look-alike template pages, a backlink spike, and weak internal links. The build was checked against each point:
+
+- **Shipped: cross-links to CV examples.** Before this change, guides linked to no examples, 34 of 41 template pages linked to none, and the homepage linked only to the examples hub. Now:
+  - Every guide has an "Example CVs to adapt" block with three examples. The picks come from the examples that link to that guide, then examples whose job is named in the guide, then a per-guide rotation (`examplesForGuide`).
+  - Every template page links to at least three examples (`examplesForTemplate`).
+  - The homepage has a "Popular CV examples" block with eight examples.
+  - The footer has a "CV examples" column with seven examples.
+  - Each example now has 13 or more pages linking to it.
+- **Not done: noindexing 20–25 template pages.** This was already rejected on 22 Nov, because each template page has 860–1,180 unique words and 3–5% overlap with other pages. Revisit only if Search Console lists those pages as "Duplicate" or as "Crawled – currently not indexed".
+- **Already done:** full example CVs as text, a named author and update dates, the sitemap index, an IndexNow script (`npm run seo:indexnow`), and examples linking to their template, related examples, and guides.
+- **Publishing pace:** the CSV schedule ended on 14 Dec. No new pages until the week-8 review (4–10 Jan).
+- **Backlinks:** the spam backlinks point at the dead `aroza.` wildcard subdomain. Delete the `*` DNS record; `disavow.txt` is optional.
+
+**Owner actions:**
+- Note the reason Search Console gives under Indexing → Pages for the unindexed URLs.
+- Request indexing for about 10 core URLs a day.
+- Import the site into Bing Webmaster Tools, then run `npm run seo:indexnow` after each deploy.
+
 ### Codebase check, 12 November 2026
 
 These facts came from the repository and the live site. They adjust parts of the plan below.

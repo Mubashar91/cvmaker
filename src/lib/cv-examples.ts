@@ -1003,6 +1003,35 @@ export function relatedExamples(example: CVExample, count = 3) {
   return [...others.filter(item => item.category === example.category), ...others.filter(item => item.category !== example.category)].slice(0, count);
 }
 
+/** Examples shown in the homepage block and the footer, in this order (only the live ones). */
+const popularSlugs = ["nurse", "teacher", "care-assistant", "customer-service", "retail-assistant", "student", "software-developer", "administrator", "warehouse-operative", "receptionist"];
+export function popularExamples(count = popularSlugs.length) {
+  return popularSlugs.flatMap(slug => cvExamples.filter(example => example.slug === slug)).slice(0, count);
+}
+
+// Rotation start for a page, so pages with no strong match spread their links across every example.
+const rotation = (key: string) => [...key].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 9973, 7);
+const rotated = (key: string) => { const start = rotation(key) % Math.max(cvExamples.length, 1); return [...cvExamples.slice(start), ...cvExamples.slice(0, start)]; };
+
+/**
+ * Examples to link from a guide: the ones that already link to it, then ones whose job is named
+ * in the guide, then a per-guide rotation. `text` is the guide's title, description, and category.
+ */
+export function examplesForGuide(slug: string, text: string, count = 3) {
+  const haystack = ` ${text.toLowerCase().replace(/[^a-z]+/g, " ")} `;
+  const score = (example: CVExample) => (example.guides.includes(slug) ? 10 : 0)
+    + (example.job.toLowerCase().split(" ").filter(word => word.length > 3 && haystack.includes(` ${word} `)).length ? 5 : 0)
+    + (example.category.toLowerCase().split(/[^a-z]+/).filter(word => word.length > 3 && haystack.includes(` ${word} `)).length ? 2 : 0);
+  return rotated(slug).map((example, order) => ({ example, order, points: score(example) }))
+    .sort((a, b) => b.points - a.points || a.order - b.order).slice(0, count).map(item => item.example);
+}
+
+/** Examples to link from a template page: those built on it first, then a per-template rotation. */
+export function examplesForTemplate(template: Template, count = 3) {
+  const own = cvExamples.filter(example => example.template === template);
+  return [...own, ...rotated(template).filter(example => example.template !== template)].slice(0, Math.max(count, own.length));
+}
+
 /** The example as an editable CV. Ids are stable so the server and client render identically. */
 export function exampleCV(example: CVExample): CV {
   const cv = emptyCV();

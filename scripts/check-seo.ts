@@ -52,7 +52,8 @@ async function main() {
     const html = await readFile(join("out", route.path.slice(1), "index.html"), "utf8");
     const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "");
     const description = metadata(html, "description") ?? "";
-    assert(title.includes("Folio"), `${route.path}: missing branded title`);
+    // Since 9 Dec, pageMetadata drops the " | Folio" suffix when it would push a title past 60 characters.
+    assert(title.includes("Folio") || `${title} | Folio`.length > 60, `${route.path}: missing branded title`);
     assert(!titles.has(title), `${route.path}: duplicate title`); titles.add(title);
     assert(description.length >= 50, `${route.path}: missing useful description`);
     assert(!descriptions.has(description), `${route.path}: duplicate description`); descriptions.add(description);

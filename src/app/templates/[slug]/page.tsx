@@ -15,7 +15,7 @@ import { templateExtraFaqs, templateNotes } from "@/lib/template-notes";
 import { collectionPath, templateCollections } from "@/lib/template-collections";
 import { DETAIL_PREVIEW_SIZES, previewSrcSet, templatePreview } from "@/lib/previews";
 import { templateSchema } from "@/lib/structured-data";
-import { cvExamples } from "@/lib/cv-examples";
+import { examplesForTemplate } from "@/lib/cv-examples";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() { return templates.map(template => ({ slug: template.id })); }
@@ -34,7 +34,9 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
   const details = templateDetails[template.id];
   const content = templateContent[template.id]; const fit = templateFit[template.id]; const notes = templateNotes[template.id];
   const relatedCollections = templateCollections.filter(collection => collection.templates.includes(template.id));
-  const examplesHere = cvExamples.filter(example => example.template === template.id);
+  // Examples built on this template first, then a per-template rotation, so every template page
+  // links to at least three example CVs and different pages link to different ones.
+  const examplesHere = examplesForTemplate(template.id);
   // The three templates of the same style that follow this one in the list, wrapping round. Every
   // template is then linked from exactly three others in its style; scoring columns and photo as
   // well left some designs (Gazette, Tide, Portrait) with no links from other template pages.

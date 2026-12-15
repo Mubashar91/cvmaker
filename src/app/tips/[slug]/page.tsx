@@ -14,6 +14,7 @@ import { SampleDocument } from "@/components/collection-example";
 import { UseExampleButton } from "@/components/use-example-button";
 import { sampleCV } from "@/lib/sample-cv";
 import { relatedGuides, tips } from "@/lib/tips";
+import { examplePath, examplesForGuide } from "@/lib/cv-examples";
 import { siteOperator } from "@/lib/site-info";
 import { breadcrumbSchema, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, formatDate, pageMetadata } from "@/lib/seo";
 import { articleSchema, faqSchema } from "@/lib/structured-data";
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Tip({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const tip = tips.find(t => t.slug === slug); if (!tip) notFound();
   const related = relatedGuides(slug);
+  const examples = examplesForGuide(slug, `${tip.title} ${tip.description} ${tip.category}`);
   const updated = tip.updated; const updatedLabel = formatDate(updated);
   const toc = [...(tip.quickAnswer ? [{ id: "quick-answer", heading: "The short answer" }] : []), ...tip.sections.map(section => ({ id: section.id, heading: section.heading })), ...(tip.checklist ? [{ id: "checklist", heading: tip.checklist.heading }] : []), ...(tip.faqs?.length ? [{ id: "faq", heading: "Frequently asked questions" }] : []), ...(tip.sources?.length ? [{ id: "sources", heading: "Sources and further reading" }] : [])];
   return <><Header /><main id="main-content"><StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "CV guides", path: "/tips/" }, { name: tip.title, path: `/tips/${slug}/` }])} /><StructuredData data={articleSchema(tip)} />{tip.faqs && <StructuredData data={faqSchema(tip.faqs)} />}
@@ -55,5 +57,6 @@ export default async function Tip({ params }: { params: Promise<{ slug: string }
       {tip.tool && <aside className="article-tool"><div><span>Free tool</span><p><RichText text={tip.tool.text} /></p></div><Link href={tip.tool.href} className="button dark">{tip.tool.label}<ArrowRight size={16} /></Link></aside>}
       {!tip.tool && <div className="article-cta"><span>A fresh page for your next chapter.</span><StartCVButton>Open the free editor</StartCVButton></div>}
     </article></div><AdSlot placement="tips" />
+    {examples.length > 0 && <section className="section collection-section"><div className="container"><h2 className="related-collections-title">Example CVs to adapt.</h2><div className="related-collection-links">{examples.map(example => <Link key={example.slug} href={examplePath(example.slug)} className="button outline">{example.job} CV example<ArrowUpRight size={15} /></Link>)}<Link href="/cv-examples/" className="button outline">All CV examples<ArrowUpRight size={15} /></Link></div></div></section>}
     <section className="related-guides"><div className="container"><h2>Related guides.</h2><ul className="guide-list">{related.map(guide => <li key={guide.slug}><Link href={`/tips/${guide.slug}/`} className="guide-row"><span className="guide-meta"><span>{guide.category}</span><span>{guide.readTime} min read</span></span><h3>{guide.title}</h3><p>{guide.description}</p><ArrowUpRight className="guide-arrow" size={22} /></Link></li>)}</ul></div></section></main><Footer /></>;
 }
