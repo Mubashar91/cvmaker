@@ -10,7 +10,10 @@ const changes: Record<string, string> = {
   "/templates/category/with-photo/": "2026-11-22",
   "/resume-bullet-point-generator/": "2026-11-22",
   "/resume-objective-generator/": "2026-11-22",
-  "/about/": "2026-11-22",
+  // 27 Dec 2026 AdSense check: these pages now describe the current advertising.
+  "/about/": "2026-12-27",
+  "/terms/": "2026-12-27",
+  "/editorial-policy/": "2026-12-27",
   "/ai-cv-job-match/": "2026-11-15",
   "/resume-keyword-checker/": "2026-11-15",
   "/tips/write-a-clear-profile/": "2026-11-15",
@@ -49,7 +52,7 @@ const changes: Record<string, string> = {
   "/tips/improve-cv-bullet-points-with-ai/": "2026-11-12",
   "/tips/australian-resume-format/": "2026-11-12",
   "/cv-examples/teacher/": "2026-11-14",
-  "/privacy/": "2026-11-22",
+  "/privacy/": "2026-12-27",
 };
 // Every template page gained its "who should avoid", Word, page-length, and colour notes on this date.
 const templatePagesUpdated = "2026-11-15";

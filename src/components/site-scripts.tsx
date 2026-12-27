@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { ADSENSE_CLIENT } from "@/config/ads";
 
 /** Load optional providers after hydration, keeping form routes free of new ad requests. */
 export function SiteScripts({ analytics }: { analytics: boolean }) {
@@ -10,10 +11,12 @@ export function SiteScripts({ analytics }: { analytics: boolean }) {
     if (!contentPage) return;
     let script: HTMLScriptElement | undefined;
     const timer = setTimeout(() => {
+      // A missing page keeps its own address (such as /tips/old-guide/), and Google does not allow ads on error pages.
+      if (document.querySelector("[data-no-ads]")) return;
       script = document.createElement("script");
       script.async = true;
       script.crossOrigin = "anonymous";
-      script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1973808469256982";
+      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
       document.head.appendChild(script);
     }, 5_000);
     return () => { clearTimeout(timer); script?.remove(); };

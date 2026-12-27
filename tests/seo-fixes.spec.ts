@@ -11,6 +11,38 @@ for (const path of ["/editor/", "/ai-cv-job-match/", "/privacy/"]) test(`fresh $
   expect(errors).toEqual([]);
 });
 
+test("AdSense can verify the site from the HTML and ads.txt", async ({ request }) => {
+  for (const path of ["/", "/tips/", "/editor/", "/privacy/"]) {
+    const head = (await (await request.get(path)).text()).split("</head>")[0];
+    expect(head, path).toContain('<meta name="google-adsense-account" content="ca-pub-1973808469256982"');
+  }
+  expect(await (await request.get("/ads.txt")).text()).toContain("google.com, pub-1973808469256982, DIRECT, f08c47fec0942fa0");
+});
+
+test("the ad script loads on a real guide but not on a missing page", async ({ page, baseURL }) => {
+  const advertising: string[] = [];
+  await page.route("**/*", route => {
+    if (new URL(route.request().url()).origin === new URL(baseURL!).origin) return route.continue();
+    if (route.request().url().includes("adsbygoogle.js?client=ca-pub-1973808469256982")) advertising.push(new URL(page.url()).pathname);
+    return route.abort();
+  });
+  await page.goto("/tips/uk-cv-format/");
+  await expect.poll(() => advertising, { timeout: 15_000 }).toEqual(["/tips/uk-cv-format/"]);
+  await page.goto("/tips/this-guide-does-not-exist/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page isn’t here.");
+  await page.waitForTimeout(6_500);
+  expect(advertising).toEqual(["/tips/uk-cv-format/"]);
+});
+
+test("policy pages agree about advertising", async ({ request }) => {
+  for (const path of ["/privacy/", "/terms/", "/editorial-policy/"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).toContain("AdSense");
+    expect(html, path).not.toContain("Advertising is currently disabled");
+  }
+  expect(await (await request.get("/privacy/")).text()).toContain("https://www.aboutads.info/choices/");
+});
+
 test("mobile template cards load smaller responsive previews", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/templates/");

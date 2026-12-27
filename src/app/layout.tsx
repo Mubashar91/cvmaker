@@ -1,6 +1,7 @@
 ﻿import type { Metadata, Viewport } from "next";
 import { SiteScripts } from "@/components/site-scripts";
 import { CVProvider } from "@/components/cv-context";
+import { ADSENSE_CLIENT } from "@/config/ads";
 import { DEFAULT_DESCRIPTION, SITE_URL } from "@/lib/seo";
 import { archivo } from "./fonts";
 import "./globals.css";
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
   verification: { google: [process.env.GOOGLE_SITE_VERIFICATION || "7U0t1clm8oCEUc9NGe-IxndEvE3kLOogRfeSRmT37iQ", "HJzQh0DnLV4xtlGzepLqI8TTDgfc7PCb4HtwUyRxkS4"] },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
   category: "productivity", robots: { index: true, follow: true },
+  // AdSense verifies the site from this tag in the HTML; the ad script itself is added later by SiteScripts.
+  other: { "google-adsense-account": ADSENSE_CLIENT },
 };
 export const viewport: Viewport = { themeColor: "#10352b", colorScheme: "light" };
 // Cookie-free Vercel Web Analytics: page views plus a few anonymous events (src/lib/analytics.ts).
